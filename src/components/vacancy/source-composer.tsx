@@ -14,6 +14,24 @@ const SAMPLE = [
   "Cara melamar: Kirim CV ke karier@contohsamudra.example",
 ].join("\n");
 
+const pendingRequest = "dewaloker-pending-source";
+
+async function retainRequestKey(input: string | File, generatedKey: string) {
+  try {
+    const bytes =
+      typeof input === "string" ? new TextEncoder().encode(input) : await input.arrayBuffer();
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    const digest = Array.from(hash, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    const prefix = digest + ":" + (typeof input === "string" ? "text" : input.type) + ":";
+    const stored = sessionStorage.getItem(pendingRequest);
+    const token = stored?.startsWith(prefix) ? stored : prefix + generatedKey;
+    sessionStorage.setItem(pendingRequest, token);
+    return { key: token.slice(prefix.length), token };
+  } catch {
+    return { key: generatedKey };
+  }
+}
+
 export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => void }) {
   const [mode, setMode] = useState<"text" | "poster">("text");
   const [text, setText] = useState("");
@@ -56,10 +74,18 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
       );
       return;
     }
-    if (retry.current?.input !== input) retry.current = { input, key: crypto.randomUUID() };
     setBusy(true);
     try {
-      onCreated(await createDraft(input, retry.current.key));
+      const { key, token } = await retainRequestKey(
+        input,
+        retry.current?.input === input ? retry.current.key : crypto.randomUUID(),
+      );
+      retry.current = { input, key };
+      const draft = await createDraft(input, key);
+      if (token && sessionStorage.getItem(pendingRequest) === token) {
+        sessionStorage.removeItem(pendingRequest);
+      }
+      onCreated(draft);
     } catch (failure) {
       setError(message(failure));
     } finally {
