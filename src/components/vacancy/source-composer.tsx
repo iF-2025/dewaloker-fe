@@ -1,0 +1,200 @@
+"use client";
+
+import { ArrowRight, FileImage, FileText, ScanText, UploadCloud } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createDraft, type Draft } from "@/lib/vacancy-api";
+import { Alert, Loading, message } from "./shared";
+
+const SAMPLE = [
+  "Posisi: Staf Operasional",
+  "Perusahaan: PT Contoh Samudra",
+  "Lokasi: Surabaya",
+  "Persyaratan: Lulusan SMA/SMK dan bersedia bekerja dengan sistem sif",
+  "Tenggat: 20 Desember 2026",
+  "Cara melamar: Kirim CV ke karier@contohsamudra.example",
+].join("\n");
+
+export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => void }) {
+  const [mode, setMode] = useState<"text" | "poster">("text");
+  const [text, setText] = useState("");
+  const [file, setFile] = useState<File>();
+  const [preview, setPreview] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const retry = useRef<{ input: string | File; key: string }>(null);
+  const length = Array.from(text).length;
+
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview);
+    },
+    [preview],
+  );
+
+  function chooseFile(next?: File) {
+    setFile(undefined);
+    setPreview("");
+    setError("");
+    if (!next) return;
+    if (!["image/jpeg", "image/png"].includes(next.type) || next.size > 5 * 1024 * 1024) {
+      setError("Pilih poster JPG atau PNG dengan ukuran maksimal 5 MB.");
+      return;
+    }
+    setFile(next);
+    setPreview(URL.createObjectURL(next));
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    setError("");
+    const input = mode === "text" ? text.trim() : file;
+    if (!input || (mode === "text" && length > 10_000)) {
+      setError(
+        mode === "text"
+          ? "Masukkan teks lowongan hingga 10.000 karakter."
+          : "Pilih poster lowongan.",
+      );
+      return;
+    }
+    if (retry.current?.input !== input) retry.current = { input, key: crypto.randomUUID() };
+    setBusy(true);
+    try {
+      onCreated(await createDraft(input, retry.current.key));
+    } catch (failure) {
+      setError(message(failure));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <div className="page-heading">
+        <div>
+          <h1>Buat draf baru</h1>
+          <p>Mulai dengan satu materi untuk satu lowongan.</p>
+        </div>
+      </div>
+      <div className="content-grid">
+        <form className="card compose-card" onSubmit={submit}>
+          <div className="card-heading">
+            <span className="tile-icon">
+              <ScanText size={21} aria-hidden="true" />
+            </span>
+            <div>
+              <h2>Materi lowongan</h2>
+              <p>Pilih jenis materi yang ingin diolah.</p>
+            </div>
+          </div>
+          <div className="switch-row" aria-label="Jenis materi">
+            <button
+              type="button"
+              aria-pressed={mode === "text"}
+              className="switch-btn"
+              disabled={busy}
+              onClick={() => {
+                setMode("text");
+                setError("");
+              }}
+            >
+              <FileText size={17} aria-hidden="true" /> Teks
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === "poster"}
+              className="switch-btn"
+              disabled={busy}
+              onClick={() => {
+                setMode("poster");
+                setError("");
+              }}
+            >
+              <FileImage size={17} aria-hidden="true" /> Poster
+            </button>
+          </div>
+          {mode === "text" ? (
+            <>
+              <div className="inline-between">
+                <label htmlFor="source-text">Teks lowongan</label>
+                <button
+                  type="button"
+                  className="text-button"
+                  disabled={busy}
+                  onClick={() => setText(SAMPLE)}
+                >
+                  Isi contoh
+                </button>
+              </div>
+              <textarea
+                className="control source-input"
+                id="source-text"
+                placeholder="Tempel teks lowongan di sini…"
+                value={text}
+                onChange={(event) => setText(event.target.value)}
+                disabled={busy}
+                aria-describedby="source-count"
+              />
+              <p id="source-count" className={length > 10_000 ? "field-error count" : "count"}>
+                {length.toLocaleString("id-ID")} / 10.000 karakter
+              </p>
+            </>
+          ) : (
+            <>
+              <label
+                className="upload-area"
+                htmlFor="source-file"
+                onDragOver={(event) => event.preventDefault()}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  if (!busy) chooseFile(event.dataTransfer.files[0]);
+                }}
+              >
+                <UploadCloud size={25} aria-hidden="true" />
+                <strong>{file?.name ?? "Pilih atau jatuhkan poster di sini"}</strong>
+                <span>JPG atau PNG, maksimal 5 MB</span>
+              </label>
+              <input
+                type="file"
+                className="file-control"
+                id="source-file"
+                accept="image/jpeg,image/png"
+                disabled={busy}
+                onChange={(event) => chooseFile(event.target.files?.[0])}
+              />
+              {preview ? (
+                <figure className="poster-preview">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img alt="Pratinjau poster yang dipilih" src={preview} />
+                </figure>
+              ) : null}
+            </>
+          )}
+          {error ? <Alert>{error}</Alert> : null}
+          <div className="form-actions">
+            <button className="button button-primary" type="submit" disabled={busy}>
+              Ekstrak ke draf <ArrowRight size={17} aria-hidden="true" />
+            </button>
+            {busy ? <Loading>Memproses materi…</Loading> : null}
+          </div>
+        </form>
+        <aside className="card guide-card">
+          <h2>Setelah ekstraksi</h2>
+          <ol className="guide-steps">
+            <li>
+              <strong>Cocokkan dengan sumber</strong>
+              <span>Buka kutipan di bawah tiap kolom untuk memeriksa hasilnya.</span>
+            </li>
+            <li>
+              <strong>Lengkapi draf</strong>
+              <span>Isi kolom kosong dan periksa peringatan duplikasi.</span>
+            </li>
+            <li>
+              <strong>Simpan atau setujui</strong>
+              <span>Draf dan hasil persetujuan bisa dibuka kembali kapan saja.</span>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </>
+  );
+}

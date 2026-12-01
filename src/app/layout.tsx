@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Providers } from "@/components/providers";
 import "./globals.css";
+import "./workspace.css";
 
 const inter = localFont({
   src: "../../public/fonts/inter.woff2",
@@ -10,8 +11,8 @@ const inter = localFont({
   weight: "100 900",
 });
 export const metadata: Metadata = {
-  title: "Dewaloker | Development Workspace",
-  description: "Workspace pengembangan Dewaloker dengan Next.js, Go, dan FastAPI.",
+  title: "Dewaloker | Ruang Kerja Admin",
+  description: "Ruang kerja admin untuk meninjau dan menyetujui draf lowongan Dewaloker.",
   robots: { index: false, follow: false },
   icons: { icon: "/icon.svg" },
 };
