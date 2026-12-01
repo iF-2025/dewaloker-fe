@@ -215,9 +215,14 @@ function Desktop({ user, onSignedOut }: { user: Session; onSignedOut: () => void
   }
 
   const nav = [
-    { href: "/", label: "Daftar draf", icon: ClipboardList, active: !view || Boolean(id) },
-    { href: "/?view=new", label: "Draf baru", icon: Plus, active: view === "new" && !id },
-    { href: "/?view=guide", label: "Panduan", icon: BookOpen, active: view === "guide" && !id },
+    { href: "/admin", label: "Daftar draf", icon: ClipboardList, active: !view || Boolean(id) },
+    { href: "/admin?view=new", label: "Draf baru", icon: Plus, active: view === "new" && !id },
+    {
+      href: "/admin?view=guide",
+      label: "Panduan",
+      icon: BookOpen,
+      active: view === "guide" && !id,
+    },
   ];
 
   return (
@@ -268,7 +273,7 @@ function Desktop({ user, onSignedOut }: { user: Session; onSignedOut: () => void
             ) : detail.isError ? (
               <Alert>
                 {message(detail.error)}{" "}
-                <Link href="/" className="text-button">
+                <Link href="/admin" className="text-button">
                   Kembali ke daftar
                 </Link>
               </Alert>
@@ -284,7 +289,7 @@ function Desktop({ user, onSignedOut }: { user: Session; onSignedOut: () => void
             <SourceComposer
               onCreated={(draft) => {
                 retain(draft);
-                router.push("/?draft=" + draft.id);
+                router.push("/admin?draft=" + draft.id);
               }}
             />
           ) : view === "guide" ? (
@@ -322,7 +327,7 @@ function DraftList() {
           <h1>Draf lowongan</h1>
           <p>Periksa materi masuk dan buka kembali hasil persetujuan.</p>
         </div>
-        <Link className="button button-primary" href="/?view=new">
+        <Link className="button button-primary" href="/admin?view=new">
           <Plus size={18} aria-hidden="true" /> Draf baru
         </Link>
       </div>
@@ -401,7 +406,7 @@ function DraftList() {
                 const Icon = item.source_type.startsWith("image/") ? FileImage : FileText;
                 return (
                   <li key={item.id}>
-                    <Link className="draft-row" href={"/?draft=" + item.id}>
+                    <Link className="draft-row" href={"/admin?draft=" + item.id}>
                       <span className="row-main">
                         <span className="tile-icon">
                           <Icon size={18} aria-hidden="true" />
@@ -435,7 +440,7 @@ function DraftList() {
                 : "Mulai dengan menempel teks atau mengunggah poster lowongan."}
             </p>
             {!lookup && !filter ? (
-              <Link className="button button-secondary" href="/?view=new">
+              <Link className="button button-secondary" href="/admin?view=new">
                 <Plus size={17} aria-hidden="true" /> Buat draf pertama
               </Link>
             ) : null}
@@ -475,7 +480,7 @@ function Guide() {
           <h1>Panduan admin</h1>
           <p>Alur pengolahan dan persetujuan lowongan.</p>
         </div>
-        <Link className="button button-primary" href="/?view=new">
+        <Link className="button button-primary" href="/admin?view=new">
           <Plus size={18} aria-hidden="true" /> Draf baru
         </Link>
       </div>

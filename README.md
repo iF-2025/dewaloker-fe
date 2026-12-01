@@ -1,6 +1,6 @@
 # Dewaloker Frontend
 
-Ruang kerja admin untuk mengubah satu teks atau poster lowongan menjadi draf. Admin dapat membaca sumber, memeriksa enam isian, mengoreksi kesalahan, dan membuka kembali draf yang sudah disetujui.
+Portal publik untuk mencari lowongan, melihat lokasi kerja, dan menganalisis CV sendiri. Akun HR menerbitkan lowongan melalui ruang HR. Ruang admin meninjau draf hasil ekstraksi teks atau poster.
 
 ## Menjalankan
 
@@ -16,6 +16,10 @@ Buka http://localhost:3000. NEXT_PUBLIC_API_URL menunjuk ke API Go, secara defau
 
 ## Panduan singkat
 
+Beranda publik ada di /. Pengunjung bisa melihat dan mencari lowongan di /lowongan serta membuka pin di /peta. Akun pencari kerja dan HR dibuat lewat /akun. Akun HR mengelola publikasi di /hr. /analisis-cv memerlukan sesi akun dan menerima PDF teks, DOCX, atau TXT. Ruang peninjauan admin tersedia di /admin.
+
+### Peninjauan admin
+
 1. Masuk memakai akun admin uji.
 2. Buka **Draf baru** dan tempel teks hingga 10.000 karakter atau pilih satu JPG/PNG hingga 5 MB.
 3. Periksa kutipan sumber dan kemungkinan duplikasi. Lengkapi posisi, perusahaan, lokasi, persyaratan, tenggat, dan tujuan lamaran.
@@ -30,3 +34,9 @@ npm run build
 ```
 
 CI memeriksa TypeScript, ESLint, Prettier, Vitest, dan build. Pipeline pada main memublikasikan image dan menjalankan deploy sesuai konfigurasi GitHub Actions.
+
+## Aset beranda
+
+Foto di public/images/career-jakarta.webp dibuat dengan ImageGen bawaan menggunakan prompt berikut.
+
+> Photorealistic editorial website hero photo for an Indonesian career and local jobs platform. A candid pedestrian-level scene of a young Indonesian professional in a neutral light overshirt carrying a canvas shoulder bag walking in a sunny modern mixed-use Jakarta district, glass offices and leafy street in the background. Realistic everyday working life, thoughtful positive neutral expression, warm daylight, nuanced emerald street greenery and warm cream stone. Landscape photo, around 4:3 crop, frame subject and street architecture together, subject slightly right of center, enough visual breathing room, suitable for right-side image area in a clean editorial landing page. No legible signage, lettering, graphics, UI, borders or watermarks.

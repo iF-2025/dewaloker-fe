@@ -91,7 +91,7 @@ export function DraftEditor({
 
   return (
     <>
-      <Link className="back-link" href="/">
+      <Link className="back-link" href="/admin">
         <ArrowLeft size={16} aria-hidden="true" /> Semua draf
       </Link>
       <div className="page-heading editor-heading">
@@ -287,7 +287,7 @@ export function DraftEditor({
               <ul className="duplicates-list">
                 {draft.duplicates.map((match) => (
                   <li key={match.id}>
-                    <Link href={"/?draft=" + match.id}>
+                    <Link href={"/admin?draft=" + match.id}>
                       <strong>{match.position}</strong>
                       <span>
                         {match.company} · {match.location}

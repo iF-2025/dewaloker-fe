@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  async redirects() {
+    return ["draft", "view"].map((key) => ({
+      source: "/",
+      has: [{ type: "query" as const, key }],
+      destination: "/admin",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       {

@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 import "./workspace.css";
+import "leaflet/dist/leaflet.css";
+import "./market.css";
 
 const inter = localFont({
   src: "../../public/fonts/inter.woff2",
@@ -11,9 +13,9 @@ const inter = localFont({
   weight: "100 900",
 });
 export const metadata: Metadata = {
-  title: "Dewaloker | Ruang Kerja Admin",
-  description: "Ruang kerja admin untuk meninjau dan menyetujui draf lowongan Dewaloker.",
-  robots: { index: false, follow: false },
+  title: "Dewaloker | Lowongan kerja, peta, dan analisis CV",
+  description:
+    "Temukan lowongan kerja di Indonesia, cek lokasi di peta, dan dapatkan saran untuk CV.",
   icons: { icon: "/icon.svg" },
 };
 

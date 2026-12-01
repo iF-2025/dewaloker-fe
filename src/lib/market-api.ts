@@ -1,0 +1,109 @@
+import { useQuery } from "@tanstack/react-query";
+import { RequestError, request } from "./vacancy-api";
+
+export const kinds = {
+  "full-time": "Penuh waktu",
+  "part-time": "Paruh waktu",
+  contract: "Kontrak",
+  internship: "Magang",
+  freelance: "Lepas",
+} as const;
+
+export type JobKind = keyof typeof kinds;
+export type Account = { name: string; email: string; role: "seeker" | "hr" };
+export type JobFields = {
+  title: string;
+  company: string;
+  location: string;
+  kind: JobKind;
+  requirements: string;
+  application: string;
+  deadline: string;
+  latitude: number | null;
+  longitude: number | null;
+};
+export type Job = JobFields & {
+  id: string;
+  revision: number;
+  status: "draft" | "published";
+  published_at: string | null;
+};
+export type CVReview = {
+  sections: { name: string; found: boolean }[];
+  skills: string[];
+  directions: { name: string; skills: string[] }[];
+  suggestions: { title: string; detail: string }[];
+};
+type Listing = { items: Job[]; has_more: boolean };
+
+export const accountKey = ["market-account"] as const;
+
+export function useMarketAccount() {
+  return useQuery({
+    queryKey: accountKey,
+    queryFn: async ({ signal }) => {
+      try {
+        return await request<Account>("/account/session", { signal });
+      } catch (error) {
+        if (error instanceof RequestError && error.status === 401) return null;
+        throw error;
+      }
+    },
+    retry: false,
+    staleTime: 30_000,
+  });
+}
+
+function json(method: string, body: unknown): RequestInit {
+  return { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+}
+
+export const marketLogin = (email: string, password: string) =>
+  request<Account>("/account/session", json("POST", { email, password }));
+export const marketRegister = (input: Account & { password: string }) =>
+  request<Account>("/accounts", json("POST", input));
+export const marketLogout = () => request<void>("/account/session", { method: "DELETE" });
+export const readJobs = (query: URLSearchParams = new URLSearchParams(), signal?: AbortSignal) =>
+  request<Listing>("/jobs?" + query, { signal });
+export const readJob = (id: string, signal?: AbortSignal) =>
+  request<Job>("/jobs/" + encodeURIComponent(id), { signal });
+export const readOwnJobs = (page: number, signal?: AbortSignal) =>
+  request<Listing>("/hr/jobs?page=" + page, { signal });
+export const writeJob = (
+  data: JobFields & Pick<Job, "id" | "revision" | "status">,
+  editing: boolean,
+) =>
+  request<Job>(
+    editing ? "/hr/jobs/" + encodeURIComponent(data.id) : "/hr/jobs",
+    json(editing ? "PUT" : "POST", data),
+  );
+
+const fileTypes: Record<string, string> = {
+  pdf: "application/pdf",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  txt: "text/plain",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+};
+
+export function fileKind(file: File) {
+  return fileTypes[file.name.split(".").at(-1)?.toLowerCase() ?? ""];
+}
+
+function upload<T>(route: string, file: File) {
+  return request<T>(route, {
+    method: "POST",
+    headers: { "Content-Type": fileKind(file) || file.type },
+    body: file,
+  });
+}
+
+export const readPoster = (file: File) =>
+  upload<{ fields: Record<string, string> }>("/hr/poster", file);
+export const runCV = (file: File) => upload<CVReview>("/account/cv-review", file);
+
+export function applyHref(value: string) {
+  if (/^https?:\/\//i.test(value)) return value;
+  return "mailto:" + encodeURIComponent(value).replace("%40", "@");
+}
