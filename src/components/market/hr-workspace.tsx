@@ -49,34 +49,42 @@ const initial: JobFields = {
 export function HRWorkspace() {
   const account = useMarketAccount();
   return (
-    <section className="market-shell market-section service-page">
-      <div className="market-heading">
-        <div>
-          <h1>Ruang HR</h1>
-          <p>Buat lowongan, tentukan pin lokasi kerja, dan kelola apa yang tampil di publik.</p>
-        </div>
-      </div>
+    <section
+      className={`market-shell market-section${account.data ? "" : " market-guest-page"}`}
+      aria-labelledby={account.data ? "hr-page-title" : undefined}
+    >
       {account.isPending ? (
         <Loading>Memeriksa akun…</Loading>
       ) : account.isError ? (
         <Alert>{message(account.error)}</Alert>
       ) : !account.data ? (
-        <AccountGate purpose="membuka ruang HR" next="/hr" hr />
-      ) : account.data.role === "hr" ? (
-        <HRBoard />
+        <AccountGate purpose="membuka ruang HR" next="/hr" hr standalone />
       ) : (
-        <div className="market-content access-prompt">
-          <span className="market-icon">
-            <BriefcaseBusiness size={22} aria-hidden="true" />
-          </span>
-          <h2>Ruang pengelolaan lowongan</h2>
-          <p>
-            Akun saat ini adalah akun pencari kerja. Masuk dengan akun HR untuk memasang lowongan.
-          </p>
-          <Link className="market-button market-light" href="/akun">
-            Lihat akun saya
-          </Link>
-        </div>
+        <>
+          <div className="market-heading">
+            <div>
+              <h1 id="hr-page-title">Ruang HR</h1>
+              <p>Buat lowongan, tentukan pin lokasi kerja, dan kelola apa yang tampil di publik.</p>
+            </div>
+          </div>
+          {account.data.role === "hr" ? (
+            <HRBoard />
+          ) : (
+            <div className="market-content access-prompt">
+              <span className="market-icon">
+                <BriefcaseBusiness size={22} aria-hidden="true" />
+              </span>
+              <h2>Ruang pengelolaan lowongan</h2>
+              <p>
+                Akun saat ini adalah akun pencari kerja. Masuk dengan akun HR untuk memasang
+                lowongan.
+              </p>
+              <Link className="market-button market-light" href="/akun">
+                Lihat akun saya
+              </Link>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

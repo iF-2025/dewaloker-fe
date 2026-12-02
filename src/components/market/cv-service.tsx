@@ -45,7 +45,7 @@ export function CVService() {
 
   return (
     <section
-      className={`market-shell market-section cv-page${account.data ? "" : " cv-page-guest"}`}
+      className={`market-shell market-section cv-page${account.data ? "" : " market-guest-page"}`}
       aria-labelledby={account.data ? "cv-page-title" : undefined}
     >
       {account.isPending ? (
@@ -53,7 +53,7 @@ export function CVService() {
       ) : account.isError ? (
         <Alert>{message(account.error)}</Alert>
       ) : !account.data ? (
-        <AccountGate purpose="menganalisis CV" next="/analisis-cv" />
+        <AccountGate purpose="menganalisis CV" next="/analisis-cv" standalone />
       ) : (
         <>
           <div className="market-heading">

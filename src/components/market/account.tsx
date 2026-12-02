@@ -23,19 +23,21 @@ export function AccountGate({
   purpose,
   next,
   hr = false,
+  standalone = false,
 }: {
   purpose: string;
   next: string;
   hr?: boolean;
+  standalone?: boolean;
 }) {
   const cv = next === "/analisis-cv";
-  const Heading = cv ? "h1" : "h2";
+  const Heading = standalone ? "h1" : "h2";
   const query = new URLSearchParams({ next, ...(hr ? { role: "hr" } : {}) });
   const signup = new URLSearchParams(query);
   signup.set("mode", "daftar");
   return (
     <section className="market-content access-prompt">
-      {cv ? null : (
+      {standalone ? null : (
         <span className="market-icon">
           <LogIn size={23} aria-hidden="true" />
         </span>
@@ -50,7 +52,7 @@ export function AccountGate({
       </p>
       <div className="market-actions">
         <Link className="market-button market-dark" href={"/akun?" + query}>
-          Masuk {cv ? null : <ArrowRight size={16} aria-hidden="true" />}
+          Masuk {standalone ? null : <ArrowRight size={16} aria-hidden="true" />}
         </Link>
         <Link className="market-button market-light" href={"/akun?" + signup}>
           Buat akun

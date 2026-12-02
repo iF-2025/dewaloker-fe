@@ -910,7 +910,7 @@
   justify-content: center;
   text-align: center;
 }
-.cv-page-guest {
+.market-guest-page {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -918,16 +918,16 @@
   min-block-size: calc(100svh - var(--market-nav-height));
   text-align: center;
 }
-.cv-page-guest .access-prompt h1 {
+.market-guest-page .access-prompt h1 {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3.25rem);
   font-weight: 400;
   line-height: 1;
 }
-.cv-page-guest .access-prompt .market-actions {
+.market-guest-page .access-prompt .market-actions {
   justify-content: center;
 }
-.cv-page-guest > .alert {
+.market-guest-page > .alert {
   text-align: start;
 }
 .cv-results {
