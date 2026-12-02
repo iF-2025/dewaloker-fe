@@ -27,12 +27,15 @@ export function PublicWordmark() {
 export function PublicHeader() {
   const path = usePathname();
   const account = useMarketAccount();
+  const navigation = account.data
+    ? [...links, ["/komunitas", "Komunitas"], ["/chat", "Chat"]]
+    : links;
   return (
     <header className="market-top">
       <div className="market-shell market-header">
         <PublicWordmark />
         <nav className="market-links" aria-label="Navigasi utama">
-          {links.map(([href, label]) => (
+          {navigation.map(([href, label]) => (
             <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
               {label}
             </Link>
@@ -42,8 +45,12 @@ export function PublicHeader() {
           <Link href="/akun" className="market-button market-plain">
             {account.data ? "Akun" : "Masuk"}
           </Link>
-          <Link href="/hr" className="market-button market-dark">
-            Pasang lowongan <ArrowUpRight aria-hidden="true" size={15} />
+          <Link
+            href={account.data?.role === "seeker" ? "/pelamar" : "/hr"}
+            className="market-button market-dark"
+          >
+            {account.data ? "Dasbor" : "Pasang lowongan"}{" "}
+            <ArrowUpRight aria-hidden="true" size={15} />
           </Link>
         </div>
       </div>

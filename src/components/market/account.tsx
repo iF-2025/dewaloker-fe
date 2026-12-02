@@ -36,7 +36,9 @@ export function AccountGate({
       <p>
         {hr
           ? "Buat akun HR untuk memasang lowongan dan mengelola pin lokasi."
-          : "Masuk dengan akun Dewaloker untuk mengunggah CV dan melihat saran."}
+          : next === "/analisis-cv"
+            ? "Masuk dengan akun Dewaloker untuk mengunggah CV dan melihat saran."
+            : "Gunakan akun Dewaloker untuk melanjutkan."}
       </p>
       <div className="market-actions">
         <Link className="market-button market-dark" href={"/akun?" + query}>
@@ -82,12 +84,14 @@ export function AccountPage() {
           })
         : await marketLogin(email, password);
       cache.setQueryData(accountKey, active);
+      const commonRoute =
+        next === "/analisis-cv" ||
+        next === "/komunitas" ||
+        next === "/chat" ||
+        (next !== null && /^\/lowongan\/[0-9a-f-]{36}$/.test(next));
+      const roleRoute = next === (active.role === "hr" ? "/hr" : "/pelamar");
       router.push(
-        next === "/analisis-cv" || (next === "/hr" && active.role === "hr")
-          ? next
-          : active.role === "hr"
-            ? "/hr"
-            : "/lowongan",
+        next && (commonRoute || roleRoute) ? next : active.role === "hr" ? "/hr" : "/pelamar",
       );
     } catch (failure) {
       setError(message(failure));
@@ -102,6 +106,7 @@ export function AccountPage() {
     try {
       await marketLogout();
       cache.removeQueries({ queryKey: ["market-hr"] });
+      cache.removeQueries({ queryKey: ["market-private"] });
       cache.setQueryData(accountKey, null);
     } catch (failure) {
       setError(message(failure));
@@ -239,7 +244,11 @@ function AccountDetails({
           <Link className="market-button market-light" href="/hr">
             <BriefcaseBusiness size={17} aria-hidden="true" /> Ruang HR
           </Link>
-        ) : null}
+        ) : (
+          <Link className="market-button market-light" href="/pelamar">
+            <BriefcaseBusiness size={17} aria-hidden="true" /> Dasbor pelamar
+          </Link>
+        )}
         <Link className="market-button market-light" href="/analisis-cv">
           <FileText size={17} aria-hidden="true" /> Analisis CV
         </Link>

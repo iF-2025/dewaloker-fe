@@ -1,4 +1,5 @@
 import { PublicFooter, PublicHeader } from "@/components/market/chrome";
+import "../network.css";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (

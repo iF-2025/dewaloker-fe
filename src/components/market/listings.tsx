@@ -17,6 +17,7 @@ import { useMemo, useState } from "react";
 import { applyHref, kinds, readJob, readJobs } from "@/lib/market-api";
 import { Alert, Loading, message } from "@/components/vacancy/shared";
 import { JobCard } from "./job-card";
+import { JobApplication } from "./candidate";
 import type { Pin } from "./job-map";
 
 export const MapView = dynamic(() => import("./job-map"), {
@@ -313,6 +314,7 @@ export function JobDetail({ id }: { id: string }) {
               </Link>
             </aside>
           </div>
+          <JobApplication key={job.id} job={job} />
         </>
       ) : null}
     </section>

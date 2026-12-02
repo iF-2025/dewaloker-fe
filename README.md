@@ -18,6 +18,8 @@ Buka http://localhost:3000. NEXT_PUBLIC_API_URL menunjuk ke API Go, secara defau
 
 Beranda publik ada di /. Pengunjung bisa melihat dan mencari lowongan di /lowongan serta membuka pin di /peta. Akun pencari kerja dan HR dibuat lewat /akun. Akun HR mengelola publikasi di /hr. /analisis-cv memerlukan sesi akun dan menerima PDF teks, DOCX, atau TXT. Ruang peninjauan admin tersedia di /admin.
 
+Analisis CV menampilkan rekomendasi lowongan aktif. Pelamar dapat menyimpan keterampilan dan melihat riwayat pada /pelamar. Lamaran lewat Dewaloker dapat menyertakan keterampilan yang cocok jika pelamar memilihnya. Notifikasi kecocokan baru muncul pada tab Pelamar di /hr. Gunakan /komunitas untuk mengikuti akun atau memulai percakapan, lalu buka /chat untuk melanjutkan pesan.
+
 ### Peninjauan admin
 
 1. Masuk memakai akun admin uji.

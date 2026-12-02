@@ -1,10 +1,13 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { Check, Circle, FileCheck2, FileUp, ListChecks, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Alert, Loading, message } from "@/components/vacancy/shared";
-import { fileKind, runCV, useMarketAccount, type CVReview } from "@/lib/market-api";
+import { fileKind, runCV, saveSkills, useMarketAccount, type CVReview } from "@/lib/market-api";
 import { AccountGate } from "./account";
+import { RecommendedJobs } from "./candidate";
 
 export function CVService() {
   const account = useMarketAccount();
@@ -85,10 +88,74 @@ export function CVService() {
               {busy ? <Loading>Membaca dan menganalisis CV…</Loading> : null}
             </div>
           </form>
-          {result ? <CVResult result={result} /> : null}
+          {result ? (
+            <>
+              <CVMatches result={result} canSave={account.data.role === "seeker"} />
+              <CVResult result={result} />
+            </>
+          ) : null}
         </>
       )}
     </section>
+  );
+}
+
+function CVMatches({ result, canSave }: { result: CVReview; canSave: boolean }) {
+  const cache = useQueryClient();
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
+
+  async function retain() {
+    setSaving(true);
+    setError("");
+    try {
+      await saveSkills(result.skills);
+      void cache.invalidateQueries({ queryKey: ["market-private", "candidate"] });
+      setSaved(true);
+    } catch (failure) {
+      setError(message(failure));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <>
+      <RecommendedJobs
+        items={result.recommendations ?? []}
+        available={result.recommendations_available !== false}
+      />
+      {canSave && result.skills.length ? (
+        <div className="market-card market-content network-section">
+          <h2>Simpan keterampilan untuk nanti</h2>
+          <p>
+            Dasbor memakai keterampilan yang kamu simpan untuk memperbarui rekomendasi. Saat
+            melamar, kamu bisa memilih apakah keterampilan yang cocok ikut dibagikan.
+          </p>
+          {error ? <Alert>{error}</Alert> : null}
+          <div className="market-actions network-link">
+            <button
+              type="button"
+              className="market-button market-dark"
+              disabled={saving || saved}
+              onClick={() => void retain()}
+            >
+              {saving
+                ? "Menyimpan…"
+                : saved
+                  ? "Keterampilan tersimpan"
+                  : "Simpan keterampilan ke dasbor"}
+            </button>
+            {saved ? (
+              <Link href="/pelamar" className="market-text-link">
+                Buka dasbor pelamar
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }
 

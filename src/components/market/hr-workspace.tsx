@@ -25,6 +25,7 @@ import {
   type JobKind,
 } from "@/lib/market-api";
 import { AccountGate } from "./account";
+import { HRApplicants, useRecruiterApplications } from "./hr-applicants";
 import type { Pin } from "./job-map";
 import { MapView } from "./listings";
 
@@ -57,7 +58,7 @@ export function HRWorkspace() {
       ) : !account.data ? (
         <AccountGate purpose="membuka ruang HR" next="/hr" hr />
       ) : account.data.role === "hr" ? (
-        <HRListings />
+        <HRBoard />
       ) : (
         <div className="market-card market-content access-card">
           <span className="market-icon">
@@ -73,6 +74,44 @@ export function HRWorkspace() {
         </div>
       )}
     </section>
+  );
+}
+
+function HRBoard() {
+  const [tab, setTab] = useState<"jobs" | "applications">("jobs");
+  const alerts = useRecruiterApplications(1, false);
+  const unread = alerts.data?.unread_matches ?? 0;
+
+  return (
+    <>
+      <div className="network-tabs network-board-tabs" aria-label="Bagian dasbor HR">
+        <button
+          type="button"
+          className="market-button market-light"
+          aria-pressed={tab === "jobs"}
+          onClick={() => setTab("jobs")}
+        >
+          Lowongan
+        </button>
+        <button
+          type="button"
+          className="market-button market-light"
+          aria-pressed={tab === "applications"}
+          onClick={() => {
+            setTab("applications");
+            void alerts.refetch();
+          }}
+        >
+          Pelamar{" "}
+          {unread ? (
+            <span className="network-count" aria-label={unread + " lamaran cocok belum dibaca"}>
+              {unread}
+            </span>
+          ) : null}
+        </button>
+      </div>
+      {tab === "jobs" ? <HRListings /> : <HRApplicants />}
+    </>
   );
 }
 

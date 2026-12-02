@@ -1,0 +1,268 @@
+.network-section {
+  margin-top: 24px;
+}
+.network-overview,
+.network-toolbar,
+.network-tabs,
+.network-check,
+.network-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.network-toolbar {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.network-overview > .market-actions {
+  margin-left: auto;
+}
+.network-overview p,
+.network-rows p {
+  color: var(--market-muted);
+}
+.network-link {
+  margin-top: 10px;
+}
+.network-tabs button[aria-pressed="true"] {
+  background: var(--market-tint);
+  border-color: #a8c4ad;
+  color: var(--market-deep);
+}
+.network-board-tabs {
+  margin-bottom: 17px;
+}
+.network-count {
+  border-radius: 20px;
+  background: var(--market-deep);
+  color: white;
+  padding: 2px 7px;
+  font-size: 0.75rem;
+}
+.network-notice {
+  margin-bottom: 12px;
+  padding: 11px;
+  border-radius: 8px;
+  background: var(--market-tint);
+  color: var(--market-deep);
+  font-size: 0.91rem;
+  font-weight: 680;
+}
+.network-check {
+  justify-content: flex-start;
+  margin-block: 13px;
+  min-height: 40px;
+  font-size: 0.91rem;
+}
+.network-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--market-green);
+}
+.network-recommendations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.network-recommendation .job-card {
+  border: 0;
+  border-radius: inherit;
+}
+.network-recommendation > div {
+  border-top: 1px solid var(--market-line);
+  padding: 12px 17px;
+  font-size: 0.87rem;
+}
+.network-chips {
+  margin: 9px 0 0;
+}
+.network-chips li {
+  display: flex;
+}
+.network-rows {
+  margin: 12px 0 0;
+}
+.network-rows > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--market-line);
+}
+.network-rows p {
+  margin-top: 3px;
+  font-size: 0.89rem;
+}
+.network-rows strong {
+  overflow-wrap: anywhere;
+}
+.network-rows .market-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.network-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.network-search {
+  display: flex;
+  gap: 6px;
+  width: min(100%, 310px);
+}
+.network-search input {
+  min-width: 0;
+}
+.network-chat-action .alert {
+  margin: 5px 0;
+}
+.network-spin {
+  animation: vacancy-spin 1s linear infinite;
+}
+.network-chat-grid {
+  display: grid;
+  grid-template-columns: minmax(215px, 0.62fr) minmax(0, 1.38fr);
+  align-items: start;
+  gap: 14px;
+}
+.network-thread-list h2 {
+  margin-bottom: 10px;
+}
+.network-thread-list li + li {
+  border-top: 1px solid var(--market-line);
+}
+.network-thread-list nav {
+  max-height: 430px;
+  overflow-y: auto;
+}
+.network-thread-list a,
+.network-conversation-heading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px;
+  border-radius: 8px;
+  min-width: 0;
+}
+.network-thread-list a:hover,
+.network-thread-list a[aria-current="page"] {
+  background: var(--market-tint);
+}
+.network-thread-list a strong,
+.network-thread-list a small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.network-thread-list a small,
+.network-conversation-heading p {
+  color: var(--market-muted);
+  font-size: 0.83rem;
+}
+.network-thread-list p,
+.network-chat-empty p {
+  color: var(--market-muted);
+}
+.network-chat-empty .market-icon {
+  margin-bottom: 9px;
+}
+.network-conversation-heading {
+  padding: 13px 16px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--market-line);
+}
+.network-conversation-heading h2 {
+  font-size: 1.02rem;
+  font-weight: 730;
+  overflow-wrap: anywhere;
+}
+.network-messages {
+  background: #f5f7f1;
+  height: clamp(260px, 55dvh, 540px);
+  overflow-y: auto;
+  padding: 16px;
+}
+.network-messages ol {
+  display: grid;
+  gap: 10px;
+}
+.network-bubble {
+  justify-self: start;
+  min-width: 95px;
+  max-width: min(78%, 460px);
+  background: white;
+  border: 1px solid var(--market-line);
+  border-radius: 12px 12px 12px 3px;
+  padding: 10px;
+}
+.network-bubble-mine {
+  justify-self: end;
+  border-radius: 12px 12px 3px 12px;
+  background: var(--market-tint);
+}
+.network-bubble p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.network-bubble time {
+  display: block;
+  margin-top: 5px;
+  color: var(--market-muted);
+  font-size: 0.72rem;
+}
+.network-earlier {
+  display: flex;
+  margin: 0 auto 12px;
+}
+.network-no-messages {
+  text-align: center;
+  color: var(--market-muted);
+  padding-top: 27px;
+}
+.network-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 9px;
+  padding: 11px;
+  border-top: 1px solid var(--market-line);
+}
+.network-composer textarea {
+  resize: vertical;
+  min-height: 51px;
+}
+.network-chat-error {
+  padding-inline: 9px;
+}
+@media (max-width: 740px) {
+  .network-chat-grid {
+    grid-template-columns: 1fr;
+  }
+  .network-thread-list nav {
+    max-height: 190px;
+  }
+  .network-recommendations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .network-overview > .market-actions {
+    margin-left: 0;
+  }
+  .market-header > .market-links {
+    justify-content: flex-start;
+    column-gap: clamp(11px, 3.3vw, 22px);
+  }
+}
+@media (max-width: 470px) {
+  .network-recommendations {
+    grid-template-columns: 1fr;
+  }
+  .network-rows > li {
+    flex-wrap: wrap;
+  }
+  .network-messages {
+    padding: 11px;
+  }
+}
