@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, Circle, FileCheck2, FileUp, ListChecks, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -58,7 +60,7 @@ export function CVService() {
         <AccountGate purpose="menganalisis CV" next="/analisis-cv" />
       ) : (
         <>
-          <form className="market-card market-form cv-form" onSubmit={analyze}>
+          <form className="market-form cv-form" onSubmit={analyze}>
             <span className="market-icon">
               <FileUp size={24} aria-hidden="true" />
             </span>
@@ -68,7 +70,7 @@ export function CVService() {
             </p>
             <label className="market-upload">
               Pilih berkas CV
-              <input
+              <Input
                 className="market-control"
                 type="file"
                 accept=".pdf,.docx,.txt"
@@ -82,9 +84,14 @@ export function CVService() {
             </label>
             {error ? <Alert>{error}</Alert> : null}
             <div className="market-actions">
-              <button className="market-button market-dark" type="submit" disabled={!file || busy}>
+              <Button
+                variant="plain"
+                className="market-button market-dark"
+                type="submit"
+                disabled={!file || busy}
+              >
                 <Sparkles size={17} aria-hidden="true" /> Analisis CV
-              </button>
+              </Button>
               {busy ? <Loading>Membaca dan menganalisis CV…</Loading> : null}
             </div>
           </form>
@@ -127,7 +134,7 @@ function CVMatches({ result, canSave }: { result: CVReview; canSave: boolean }) 
         available={result.recommendations_available !== false}
       />
       {canSave && result.skills.length ? (
-        <div className="market-card market-content network-section">
+        <div className="market-content network-section">
           <h2>Simpan keterampilan untuk nanti</h2>
           <p>
             Dasbor memakai keterampilan yang kamu simpan untuk memperbarui rekomendasi. Saat
@@ -135,7 +142,8 @@ function CVMatches({ result, canSave }: { result: CVReview; canSave: boolean }) 
           </p>
           {error ? <Alert>{error}</Alert> : null}
           <div className="market-actions network-link">
-            <button
+            <Button
+              variant="plain"
               type="button"
               className="market-button market-dark"
               disabled={saving || saved}
@@ -146,7 +154,7 @@ function CVMatches({ result, canSave }: { result: CVReview; canSave: boolean }) 
                 : saved
                   ? "Keterampilan tersimpan"
                   : "Simpan keterampilan ke dasbor"}
-            </button>
+            </Button>
             {saved ? (
               <Link href="/pelamar" className="market-text-link">
                 Buka dasbor pelamar
@@ -169,7 +177,7 @@ function CVResult({ result }: { result: CVReview }) {
         </div>
       </div>
       <div className="cv-grid">
-        <article className="market-card market-content">
+        <article className="market-content">
           <h3>
             <FileCheck2 size={19} aria-hidden="true" /> Struktur CV
           </h3>
@@ -187,7 +195,7 @@ function CVResult({ result }: { result: CVReview }) {
             ))}
           </ul>
         </article>
-        <article className="market-card market-content">
+        <article className="market-content">
           <h3>
             <Sparkles size={19} aria-hidden="true" /> Keterampilan terbaca
           </h3>
@@ -201,7 +209,7 @@ function CVResult({ result }: { result: CVReview }) {
             <p>Cantumkan alat atau kemampuan yang pernah kamu gunakan secara spesifik.</p>
           )}
         </article>
-        <article className="market-card market-content">
+        <article className="market-content">
           <h3>
             <FileCheck2 size={19} aria-hidden="true" /> Bidang yang relevan
           </h3>
@@ -221,7 +229,7 @@ function CVResult({ result }: { result: CVReview }) {
             </p>
           )}
         </article>
-        <article className="market-card market-content">
+        <article className="market-content">
           <h3>
             <ListChecks size={19} aria-hidden="true" /> Saran perbaikan
           </h3>

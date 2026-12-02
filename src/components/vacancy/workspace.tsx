@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowDownRight,
@@ -64,13 +66,14 @@ export function Workspace() {
       <div className="initial-state">
         <Brand />
         <Alert>{message(query.error)}</Alert>
-        <button
+        <Button
+          variant="plain"
           className="button button-secondary"
           type="button"
           onClick={() => void query.refetch()}
         >
           Coba lagi
-        </button>
+        </Button>
       </div>
     );
   if (!query.data)
@@ -118,7 +121,7 @@ function Login({ onSignedIn }: { onSignedIn: (user: Session) => void }) {
           <p>Kelola dan tinjau draf lowongan Dewaloker.</p>
           <div className="field">
             <label htmlFor="admin-user">Nama pengguna</label>
-            <input
+            <Input
               id="admin-user"
               name="username"
               className="control"
@@ -130,7 +133,7 @@ function Login({ onSignedIn }: { onSignedIn: (user: Session) => void }) {
           </div>
           <div className="field">
             <label htmlFor="admin-password">Kata sandi</label>
-            <input
+            <Input
               id="admin-password"
               name="password"
               className="control"
@@ -141,10 +144,15 @@ function Login({ onSignedIn }: { onSignedIn: (user: Session) => void }) {
             />
           </div>
           {error ? <Alert>{error}</Alert> : null}
-          <button className="button button-primary login-submit" disabled={busy} type="submit">
+          <Button
+            variant="plain"
+            className="button button-primary login-submit"
+            disabled={busy}
+            type="submit"
+          >
             {busy ? "Sedang masuk…" : "Masuk"}
             <ArrowRight size={18} aria-hidden="true" />
-          </button>
+          </Button>
         </form>
       </section>
       <aside className="login-preview">
@@ -240,14 +248,15 @@ function Desktop({ user, onSignedOut }: { user: Session; onSignedOut: () => void
             {user.username}
             <small>Admin</small>
           </span>
-          <button
+          <Button
+            variant="plain"
             className="button button-quiet"
             type="button"
             onClick={() => void exit()}
             disabled={signingOut}
           >
             <LogOut size={17} aria-hidden="true" /> <span>Keluar</span>
-          </button>
+          </Button>
         </div>
       </header>
       <div className="workspace-body">
@@ -331,7 +340,7 @@ function DraftList() {
           <Plus size={18} aria-hidden="true" /> Draf baru
         </Link>
       </div>
-      <section className="card table-card" aria-label="Daftar draf">
+      <section className="draft-table" aria-label="Daftar draf">
         <div className="list-toolbar">
           <div className="filters" aria-label="Filter status">
             {(
@@ -341,7 +350,8 @@ function DraftList() {
                 ["approved", "Disetujui"],
               ] as const
             ).map(([value, title]) => (
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 key={value}
                 onClick={() => {
@@ -351,14 +361,14 @@ function DraftList() {
                 aria-pressed={filter === value}
               >
                 {title}
-              </button>
+              </Button>
             ))}
           </div>
           <form className="search-form" onSubmit={submit} role="search">
             <label className="sr-only" htmlFor="search-drafts">
               Cari posisi, perusahaan, atau lokasi
             </label>
-            <input
+            <Input
               className="control"
               id="search-drafts"
               type="search"
@@ -373,9 +383,14 @@ function DraftList() {
                 }
               }}
             />
-            <button className="button button-quiet search-submit" aria-label="Cari" type="submit">
+            <Button
+              variant="plain"
+              className="button button-quiet search-submit"
+              aria-label="Cari"
+              type="submit"
+            >
               <Search size={18} aria-hidden="true" />
-            </button>
+            </Button>
           </form>
         </div>
         {query.isPending ? (
@@ -385,13 +400,14 @@ function DraftList() {
         ) : query.isError ? (
           <div className="list-state">
             <Alert>{message(query.error)}</Alert>
-            <button
+            <Button
+              variant="plain"
               type="button"
               className="button button-secondary"
               onClick={() => void query.refetch()}
             >
               Coba lagi
-            </button>
+            </Button>
           </div>
         ) : query.data.items.length ? (
           <>
@@ -448,23 +464,25 @@ function DraftList() {
         )}
         {page > 1 || query.data?.has_more ? (
           <div className="pagination">
-            <button
+            <Button
+              variant="plain"
               className="button button-quiet"
               type="button"
               disabled={page === 1}
               onClick={() => setPage((current) => current - 1)}
             >
               <ChevronLeft size={17} aria-hidden="true" /> Sebelumnya
-            </button>
+            </Button>
             <span>Halaman {page}</span>
-            <button
+            <Button
+              variant="plain"
               className="button button-quiet"
               type="button"
               disabled={!query.data?.has_more}
               onClick={() => setPage((current) => current + 1)}
             >
               Berikutnya <ChevronRight size={17} aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         ) : null}
       </section>
@@ -484,7 +502,7 @@ function Guide() {
           <Plus size={18} aria-hidden="true" /> Draf baru
         </Link>
       </div>
-      <section className="card guide-card full-guide">
+      <section className="draft-guide full-guide">
         <h2>Dari materi sampai persetujuan</h2>
         <ol className="guide-steps">
           <li>

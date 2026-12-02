@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { ArrowRight, FileImage, FileText, ScanText, UploadCloud } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createDraft, type Draft } from "@/lib/vacancy-api";
@@ -102,8 +105,8 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
         </div>
       </div>
       <div className="content-grid">
-        <form className="card compose-card" onSubmit={submit}>
-          <div className="card-heading">
+        <form className="compose-form" onSubmit={submit}>
+          <div className="section-heading">
             <span className="tile-icon">
               <ScanText size={21} aria-hidden="true" />
             </span>
@@ -113,7 +116,8 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
             </div>
           </div>
           <div className="switch-row" aria-label="Jenis materi">
-            <button
+            <Button
+              variant="plain"
               type="button"
               aria-pressed={mode === "text"}
               className="switch-btn"
@@ -124,8 +128,9 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
               }}
             >
               <FileText size={17} aria-hidden="true" /> Teks
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="plain"
               type="button"
               aria-pressed={mode === "poster"}
               className="switch-btn"
@@ -136,22 +141,23 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
               }}
             >
               <FileImage size={17} aria-hidden="true" /> Poster
-            </button>
+            </Button>
           </div>
           {mode === "text" ? (
             <>
               <div className="inline-between">
                 <label htmlFor="source-text">Teks lowongan</label>
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   className="text-button"
                   disabled={busy}
                   onClick={() => setText(SAMPLE)}
                 >
                   Isi contoh
-                </button>
+                </Button>
               </div>
-              <textarea
+              <Textarea
                 className="control source-input"
                 id="source-text"
                 placeholder="Tempel teks lowongan di sini…"
@@ -179,7 +185,7 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
                 <strong>{file?.name ?? "Pilih atau jatuhkan poster di sini"}</strong>
                 <span>JPG atau PNG, maksimal 5 MB</span>
               </label>
-              <input
+              <Input
                 type="file"
                 className="file-control"
                 id="source-file"
@@ -197,13 +203,13 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
           )}
           {error ? <Alert>{error}</Alert> : null}
           <div className="form-actions">
-            <button className="button button-primary" type="submit" disabled={busy}>
+            <Button variant="plain" className="button button-primary" type="submit" disabled={busy}>
               Ekstrak ke draf <ArrowRight size={17} aria-hidden="true" />
-            </button>
+            </Button>
             {busy ? <Loading>Memproses materi…</Loading> : null}
           </div>
         </form>
-        <aside className="card guide-card">
+        <aside className="draft-guide">
           <h2>Setelah ekstraksi</h2>
           <ol className="guide-steps">
             <li>

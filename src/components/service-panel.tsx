@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
 import { CircleCheck, CircleDashed, RefreshCw, Server } from "lucide-react";
@@ -33,10 +35,7 @@ export function ServicePanel() {
   });
 
   return (
-    <section
-      className="rounded-2xl border border-line bg-white p-6 md:p-8"
-      aria-labelledby="connection-title"
-    >
+    <section className="py-6 md:py-8" aria-labelledby="connection-title">
       <div className="mb-7 flex items-start justify-between gap-4">
         <div>
           <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-brand">
@@ -49,11 +48,9 @@ export function ServicePanel() {
             Periksa koneksi sebelum mulai mengembangkan fitur.
           </p>
         </div>
-        <span className="hidden rounded-md border border-line px-2 py-1 font-mono text-xs text-muted sm:inline">
-          v0.1.0
-        </span>
+        <span className="hidden font-mono text-xs text-muted sm:inline">v0.1.0</span>
       </div>
-      <ul className="divide-y divide-line">
+      <ul>
         {services.map((service) => {
           const state = query.isError
             ? undefined
@@ -90,7 +87,7 @@ export function ServicePanel() {
         })}
       </ul>
       <form
-        className="mt-6 border-t border-line pt-6"
+        className="mt-9"
         onSubmit={handleSubmit(({ url }) => {
           if (baseUrl === url) void query.refetch();
           else setBaseUrl(url);
@@ -100,14 +97,15 @@ export function ServicePanel() {
           Alamat backend
         </label>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <input
+          <Input
             id="backend-url"
-            className="min-h-12 min-w-0 flex-1 rounded-lg border border-line bg-canvas px-3 text-base"
+            className="min-h-12 min-w-0 flex-1 rounded-md bg-control px-3 text-base"
             {...register("url")}
             aria-invalid={Boolean(errors.url)}
             aria-describedby={errors.url ? "backend-url-error" : "backend-url-hint"}
           />
-          <button
+          <Button
+            variant="plain"
             type="submit"
             disabled={query.isFetching}
             className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-60"
@@ -118,7 +116,7 @@ export function ServicePanel() {
               className={query.isFetching ? "motion-safe:animate-spin" : ""}
             />
             {query.isFetching ? "Memeriksa..." : "Periksa koneksi"}
-          </button>
+          </Button>
         </div>
         {errors.url ? (
           <p id="backend-url-error" role="alert" className="mt-2 text-sm text-danger">

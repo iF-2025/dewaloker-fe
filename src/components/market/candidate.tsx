@@ -1,5 +1,8 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, BriefcaseBusiness, Check, FileText, Send, Target, Users } from "lucide-react";
 import Link from "next/link";
@@ -16,7 +19,7 @@ import {
 } from "@/lib/market-api";
 import { dateLabel } from "@/lib/vacancy-api";
 import { AccountGate } from "./account";
-import { JobCard } from "./job-card";
+import { JobRow } from "./job-row";
 
 export function SkillChips({ skills }: { skills: string[] }) {
   return (
@@ -53,8 +56,8 @@ export function RecommendedJobs({
       ) : items.length ? (
         <div className="network-recommendations">
           {items.map(({ job, matched_skills }) => (
-            <div key={job.id} className="network-recommendation market-card">
-              <JobCard job={job} />
+            <div key={job.id} className="network-recommendation">
+              <JobRow job={job} />
               <div>
                 <strong>{matched_skills.length} keterampilan cocok</strong>
                 <SkillChips skills={matched_skills} />
@@ -63,7 +66,7 @@ export function RecommendedJobs({
           ))}
         </div>
       ) : (
-        <div className="market-card market-empty">
+        <div className="market-empty">
           <span className="market-icon">
             <Target size={23} aria-hidden="true" />
           </span>
@@ -96,7 +99,7 @@ export function CandidateDashboard() {
       ) : account.data.role === "seeker" ? (
         <CandidateContent name={account.data.name} />
       ) : (
-        <div className="market-card market-content access-card">
+        <div className="market-content access-prompt">
           <h2>Dasbor untuk pencari kerja</h2>
           <p>Akun kamu terdaftar sebagai HR.</p>
           <Link href="/hr" className="market-button market-dark">
@@ -133,7 +136,7 @@ function CandidateContent({ name }: { name: string }) {
 
   return (
     <>
-      <div className="market-card market-content network-overview">
+      <div className="market-content network-overview">
         <span className="market-icon">
           <BriefcaseBusiness size={23} aria-hidden="true" />
         </span>
@@ -155,27 +158,33 @@ function CandidateContent({ name }: { name: string }) {
       ) : data.isError ? (
         <Alert>
           {message(data.error)}{" "}
-          <button type="button" className="market-text-link" onClick={() => void data.refetch()}>
+          <Button
+            variant="plain"
+            type="button"
+            className="market-text-link"
+            onClick={() => void data.refetch()}
+          >
             Coba lagi
-          </button>
+          </Button>
         </Alert>
       ) : (
         <>
-          <section className="network-section market-card market-content">
+          <section className="network-section market-content">
             <div className="market-heading">
               <div>
                 <h2>Keterampilan tersimpan</h2>
                 <p>Keterampilan yang kamu pilih dari hasil analisis CV.</p>
               </div>
               {data.data.skills.length ? (
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   disabled={clearing}
                   className="market-button market-light"
                   onClick={() => void clear()}
                 >
                   Hapus keterampilan tersimpan
-                </button>
+                </Button>
               ) : null}
             </div>
             {error ? <Alert>{error}</Alert> : null}
@@ -188,7 +197,7 @@ function CandidateContent({ name }: { name: string }) {
             )}
           </section>
           {data.data.skills.length ? <RecommendedJobs items={data.data.recommendations} /> : null}
-          <section className="network-section market-card market-content">
+          <section className="network-section market-content">
             <div className="market-heading">
               <div>
                 <h2>Lamaran saya</h2>
@@ -238,23 +247,25 @@ export function Pager({
   if (page === 1 && !more) return null;
   return (
     <div className="market-pagination">
-      <button
+      <Button
+        variant="plain"
         type="button"
         className="market-button market-light"
         disabled={page === 1}
         onClick={() => onChange(page - 1)}
       >
         Sebelumnya
-      </button>
+      </Button>
       <span>Halaman {page}</span>
-      <button
+      <Button
+        variant="plain"
         type="button"
         className="market-button market-light"
         disabled={!more}
         onClick={() => onChange(page + 1)}
       >
         Berikutnya
-      </button>
+      </Button>
     </div>
   );
 }
@@ -289,7 +300,7 @@ export function JobApplication({ job }: { job: Job }) {
   }
 
   return (
-    <section className="market-card market-content network-section">
+    <section className="market-content network-section">
       <h2>Lamaran lewat Dewaloker</h2>
       {account.isPending ? (
         <Loading>Memeriksa akun…</Loading>
@@ -319,24 +330,27 @@ export function JobApplication({ job }: { job: Job }) {
       ) : (
         <>
           <p>Nama kamu akan terlihat oleh HR pemilik lowongan ini.</p>
-          <label className="network-check">
-            <input
-              type="checkbox"
+          <div className="network-check">
+            <Checkbox
+              id="share-job-skills"
               checked={share}
               disabled={busy}
-              onChange={(event) => setShare(event.target.checked)}
-            />{" "}
-            Bagikan keterampilan tersimpan yang cocok dengan lowongan ini
-          </label>
+              onCheckedChange={(checked) => setShare(checked === true)}
+            />
+            <Label htmlFor="share-job-skills">
+              Bagikan keterampilan tersimpan yang cocok dengan lowongan ini
+            </Label>
+          </div>
           <div className="market-actions">
-            <button
+            <Button
+              variant="plain"
               className="market-button market-dark"
               type="button"
               disabled={busy}
               onClick={() => void apply()}
             >
               <Send size={17} aria-hidden="true" /> {busy ? "Mengirim…" : "Kirim lamaran"}
-            </button>
+            </Button>
             <Link className="market-text-link" href="/analisis-cv">
               Analisis CV
             </Link>

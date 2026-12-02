@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MessageCircle, Send, Users } from "lucide-react";
 import Link from "next/link";
@@ -53,20 +55,21 @@ function ChatBoard({ currentThread, viewer }: { currentThread: string | null; vi
   });
   return (
     <div className="network-chat-grid">
-      <aside className="market-card market-content network-thread-list">
+      <aside className="market-content network-thread-list">
         <h2>Percakapan</h2>
         {threads.isPending ? (
           <Loading>Memuat percakapan…</Loading>
         ) : threads.isError ? (
           <Alert>
             {message(threads.error)}{" "}
-            <button
+            <Button
+              variant="plain"
               type="button"
               className="market-text-link"
               onClick={() => void threads.refetch()}
             >
               Coba lagi
-            </button>
+            </Button>
           </Alert>
         ) : threads.data.items.length ? (
           <nav aria-label="Daftar percakapan">
@@ -97,7 +100,7 @@ function ChatBoard({ currentThread, viewer }: { currentThread: string | null; vi
       {currentThread ? (
         <Conversation key={currentThread} thread={currentThread} viewer={viewer} />
       ) : (
-        <div className="market-card market-content network-chat-empty">
+        <div className="market-content network-chat-empty">
           <span className="market-icon">
             <MessageCircle size={23} aria-hidden="true" />
           </span>
@@ -195,23 +198,28 @@ function Conversation({ thread, viewer }: { thread: string; viewer: string }) {
 
   if (history.isPending)
     return (
-      <div className="market-card market-content">
+      <div className="market-content">
         <Loading>Memuat pesan…</Loading>
       </div>
     );
   if (history.isError && !history.data)
     return (
-      <div className="market-card market-content">
+      <div className="market-content">
         <Alert>
           {message(history.error)}{" "}
-          <button type="button" className="market-text-link" onClick={() => void history.refetch()}>
+          <Button
+            variant="plain"
+            type="button"
+            className="market-text-link"
+            onClick={() => void history.refetch()}
+          >
             Coba lagi
-          </button>
+          </Button>
         </Alert>
       </div>
     );
   return (
-    <section className="market-card network-conversation" aria-label="Percakapan">
+    <section className="network-conversation" aria-label="Percakapan">
       <div className="network-conversation-heading">
         <span className="market-icon" aria-hidden="true">
           {history.data?.other.name.slice(0, 1).toUpperCase()}
@@ -230,14 +238,15 @@ function Conversation({ thread, viewer }: { thread: string; viewer: string }) {
         }}
       >
         {more ? (
-          <button
+          <Button
+            variant="plain"
             type="button"
             className="market-button market-light network-earlier"
             disabled={loadingOlder}
             onClick={() => void earlier()}
           >
             {loadingOlder ? "Memuat…" : "Muat pesan sebelumnya"}
-          </button>
+          </Button>
         ) : null}
         {items.length ? (
           <ol role="log" aria-label="Pesan" aria-live="polite">
@@ -272,7 +281,7 @@ function Conversation({ thread, viewer }: { thread: string; viewer: string }) {
         <label className="sr-only" htmlFor="message-body">
           Pesan
         </label>
-        <textarea
+        <Textarea
           className="market-control"
           id="message-body"
           rows={2}
@@ -282,13 +291,14 @@ function Conversation({ thread, viewer }: { thread: string; viewer: string }) {
           disabled={sending}
           onChange={(event) => setText(event.target.value)}
         />
-        <button
+        <Button
+          variant="plain"
           type="submit"
           className="market-button market-dark"
           disabled={sending || !text.trim()}
         >
           <Send size={17} aria-hidden="true" /> {sending ? "Mengirim…" : "Kirim"}
-        </button>
+        </Button>
       </form>
     </section>
   );

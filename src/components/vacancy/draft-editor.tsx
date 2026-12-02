@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   ArrowLeft,
   Check,
@@ -118,8 +121,8 @@ export function DraftEditor({
         <Alert key={warning}>{warning}</Alert>
       ))}
       <div className="editor-grid">
-        <form className="card review-card" onSubmit={submit}>
-          <div className="card-heading">
+        <form className="review-form" onSubmit={submit}>
+          <div className="section-heading">
             <span className="tile-icon">
               <ShieldCheck size={21} aria-hidden="true" />
             </span>
@@ -157,9 +160,9 @@ export function DraftEditor({
                 <div className={multiline ? "field field-wide" : "field"} key={field}>
                   <label htmlFor={id}>{labels[field]}</label>
                   {multiline ? (
-                    <textarea {...props} rows={field === "requirements" ? 4 : 3} />
+                    <Textarea {...props} rows={field === "requirements" ? 4 : 3} />
                   ) : (
-                    <input {...props} type={field === "deadline" ? "date" : "text"} />
+                    <Input {...props} type={field === "deadline" ? "date" : "text"} />
                   )}
                   {fieldIssue ? (
                     <p id={id + "-error"} className="field-error">
@@ -187,9 +190,9 @@ export function DraftEditor({
             <Alert>
               {error}
               {conflict ? (
-                <button className="text-button" type="button" onClick={onReload}>
+                <Button variant="plain" className="text-button" type="button" onClick={onReload}>
                   Muat versi terbaru
-                </button>
+                </Button>
               ) : null}
             </Alert>
           ) : null}
@@ -203,41 +206,45 @@ export function DraftEditor({
                       : "Draf akan disimpan sebagai disetujui."}
                   </p>
                   <div className="form-actions">
-                    <button
+                    <Button
+                      variant="plain"
                       className="button button-secondary"
                       type="button"
                       disabled={Boolean(action)}
                       onClick={() => setConfirming(false)}
                     >
                       Batal
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                      variant="plain"
                       className="button button-primary"
                       type="button"
                       disabled={Boolean(action)}
                       onClick={() => void update(true)}
                     >
                       Ya, setujui
-                    </button>
+                    </Button>
                   </div>
                 </div>
               ) : (
                 <div className="form-actions">
-                  <button
+                  <Button
+                    variant="plain"
                     className="button button-secondary"
                     type="submit"
                     disabled={Boolean(action) || !dirty}
                   >
                     <Save size={16} aria-hidden="true" /> Simpan perubahan
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant="plain"
                     className="button button-primary"
                     type="button"
                     disabled={Boolean(action) || dirty}
                     onClick={() => setConfirming(true)}
                   >
                     <Check size={18} aria-hidden="true" /> Setujui draf
-                  </button>
+                  </Button>
                 </div>
               )}
               {dirty ? (
@@ -252,8 +259,8 @@ export function DraftEditor({
           ) : null}
         </form>
         <aside className="source-column">
-          <section className="card material-card">
-            <div className="card-heading">
+          <section className="source-section">
+            <div className="section-heading">
               <span className="tile-icon">
                 <SourceIcon size={20} aria-hidden="true" />
               </span>
@@ -279,7 +286,7 @@ export function DraftEditor({
               </p>
             )}
           </section>
-          <section className="card material-card">
+          <section className="source-section">
             <h2 className="duplicate-heading">
               <CircleAlert size={17} aria-hidden="true" /> Kemungkinan duplikasi
             </h2>

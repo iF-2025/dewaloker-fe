@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, Check, UserRound } from "lucide-react";
 import { useState } from "react";
@@ -39,7 +40,7 @@ export function HRApplicants() {
   }
 
   return (
-    <section className="market-card market-content">
+    <section className="market-content">
       <div className="market-heading">
         <div>
           <h2>Lamaran masuk</h2>
@@ -56,7 +57,8 @@ export function HRApplicants() {
         </p>
       ) : null}
       <div className="network-tabs" aria-label="Filter lamaran">
-        <button
+        <Button
+          variant="plain"
           type="button"
           className="market-button market-light"
           aria-pressed={!matched}
@@ -66,8 +68,9 @@ export function HRApplicants() {
           }}
         >
           Semua lamaran
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="plain"
           type="button"
           className="market-button market-light"
           aria-pressed={matched}
@@ -77,7 +80,7 @@ export function HRApplicants() {
           }}
         >
           Keterampilan cocok
-        </button>
+        </Button>
       </div>
       {error ? <Alert>{error}</Alert> : null}
       {dashboard.isPending ? (
@@ -85,13 +88,14 @@ export function HRApplicants() {
       ) : dashboard.isError ? (
         <Alert>
           {message(dashboard.error)}{" "}
-          <button
+          <Button
+            variant="plain"
             type="button"
             className="market-text-link"
             onClick={() => void dashboard.refetch()}
           >
             Coba lagi
-          </button>
+          </Button>
         </Alert>
       ) : dashboard.data.items.length ? (
         <ul className="network-rows">
@@ -123,14 +127,15 @@ export function HRApplicants() {
                     <Check size={15} aria-hidden="true" /> Sudah dibaca
                   </span>
                 ) : (
-                  <button
+                  <Button
+                    variant="plain"
                     type="button"
                     className="market-button market-light"
                     disabled={Boolean(working)}
                     onClick={() => void mark(item.id)}
                   >
                     {working === item.id ? "Menyimpan…" : "Tandai dibaca"}
-                  </button>
+                  </Button>
                 )}
                 <ChatButton user={item.candidate_id} name={item.candidate_name} />
               </div>

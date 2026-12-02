@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { BriefcaseBusiness } from "lucide-react";
 import Link from "next/link";
 import { readJobs } from "@/lib/market-api";
-import { JobCard } from "./job-card";
+import { JobRow } from "./job-row";
 import { Alert, Loading, message } from "@/components/vacancy/shared";
 
 export function LatestJobs() {
@@ -15,13 +15,13 @@ export function LatestJobs() {
   if (list.isPending) return <Loading>Memuat lowongan…</Loading>;
   if (list.isError) return <Alert>{message(list.error)}</Alert>;
   return list.data.items.length ? (
-    <div className="job-cards">
+    <div className="job-list">
       {list.data.items.slice(0, 3).map((job) => (
-        <JobCard key={job.id} job={job} />
+        <JobRow key={job.id} job={job} />
       ))}
     </div>
   ) : (
-    <div className="market-card market-empty">
+    <div className="market-empty">
       <span className="market-icon">
         <BriefcaseBusiness size={22} aria-hidden="true" />
       </span>

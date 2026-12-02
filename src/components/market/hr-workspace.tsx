@@ -1,5 +1,10 @@
 "use client";
 
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -60,7 +65,7 @@ export function HRWorkspace() {
       ) : account.data.role === "hr" ? (
         <HRBoard />
       ) : (
-        <div className="market-card market-content access-card">
+        <div className="market-content access-prompt">
           <span className="market-icon">
             <BriefcaseBusiness size={22} aria-hidden="true" />
           </span>
@@ -78,40 +83,34 @@ export function HRWorkspace() {
 }
 
 function HRBoard() {
-  const [tab, setTab] = useState<"jobs" | "applications">("jobs");
   const alerts = useRecruiterApplications(1, false);
   const unread = alerts.data?.unread_matches ?? 0;
 
   return (
-    <>
-      <div className="network-tabs network-board-tabs" aria-label="Bagian dasbor HR">
-        <button
-          type="button"
-          className="market-button market-light"
-          aria-pressed={tab === "jobs"}
-          onClick={() => setTab("jobs")}
-        >
-          Lowongan
-        </button>
-        <button
-          type="button"
-          className="market-button market-light"
-          aria-pressed={tab === "applications"}
-          onClick={() => {
-            setTab("applications");
-            void alerts.refetch();
-          }}
-        >
-          Pelamar{" "}
+    <Tabs
+      defaultValue="jobs"
+      onValueChange={(value) => {
+        if (value === "applications") void alerts.refetch();
+      }}
+    >
+      <TabsList className="network-board-tabs" aria-label="Bagian dasbor HR">
+        <TabsTrigger value="jobs">Lowongan</TabsTrigger>
+        <TabsTrigger value="applications">
+          Pelamar
           {unread ? (
             <span className="network-count" aria-label={unread + " lamaran cocok belum dibaca"}>
               {unread}
             </span>
           ) : null}
-        </button>
-      </div>
-      {tab === "jobs" ? <HRListings /> : <HRApplicants />}
-    </>
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="jobs">
+        <HRListings />
+      </TabsContent>
+      <TabsContent value="applications">
+        <HRApplicants />
+      </TabsContent>
+    </Tabs>
   );
 }
 
@@ -149,13 +148,14 @@ function HRListings() {
     );
   }
   return (
-    <section className="market-card market-content hr-list">
+    <section className="market-content hr-list">
       <div className="market-heading">
         <div>
           <h2>Lowongan saya</h2>
           <p>Lihat draf dan lowongan yang sudah diterbitkan.</p>
         </div>
-        <button
+        <Button
+          variant="plain"
           className="market-button market-dark"
           type="button"
           onClick={() => {
@@ -164,7 +164,7 @@ function HRListings() {
           }}
         >
           <Plus size={17} aria-hidden="true" /> Buat lowongan
-        </button>
+        </Button>
       </div>
       {notice ? (
         <p className="success-line" role="status">
@@ -176,9 +176,14 @@ function HRListings() {
       ) : own.isError ? (
         <Alert>
           {message(own.error)}{" "}
-          <button className="market-text-link" type="button" onClick={() => void own.refetch()}>
+          <Button
+            variant="plain"
+            className="market-text-link"
+            type="button"
+            onClick={() => void own.refetch()}
+          >
             Coba lagi
-          </button>
+          </Button>
         </Alert>
       ) : own.data.items.length ? (
         <ul className="hr-jobs">
@@ -205,7 +210,8 @@ function HRListings() {
                     Lihat <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>
                 ) : null}
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   className="market-button market-light"
                   onClick={() => {
@@ -214,7 +220,7 @@ function HRListings() {
                   }}
                 >
                   Ubah
-                </button>
+                </Button>
               </div>
             </li>
           ))}
@@ -232,23 +238,25 @@ function HRListings() {
       )}
       {page > 1 || own.data?.has_more ? (
         <div className="market-pagination">
-          <button
+          <Button
+            variant="plain"
             type="button"
             className="market-button market-light"
             disabled={page === 1}
             onClick={() => setPage((value) => value - 1)}
           >
             Sebelumnya
-          </button>
+          </Button>
           <span>Halaman {page}</span>
-          <button
+          <Button
+            variant="plain"
             type="button"
             className="market-button market-light"
             disabled={!own.data?.has_more}
             onClick={() => setPage((value) => value + 1)}
           >
             Berikutnya
-          </button>
+          </Button>
         </div>
       ) : null}
     </section>
@@ -403,10 +411,16 @@ function JobForm({
 
   return (
     <>
-      <button className="market-text-link" type="button" disabled={Boolean(busy)} onClick={onBack}>
+      <Button
+        variant="plain"
+        className="market-text-link"
+        type="button"
+        disabled={Boolean(busy)}
+        onClick={onBack}
+      >
         <ArrowLeft size={17} aria-hidden="true" /> Lowongan saya
-      </button>
-      <form className="market-card market-form hr-editor" onSubmit={publish}>
+      </Button>
+      <form className="market-form hr-editor" onSubmit={publish}>
         <div>
           <h2>{job ? "Ubah lowongan" : "Buat lowongan baru"}</h2>
           <p>Isi rincian atau mulai dari satu poster.</p>
@@ -417,7 +431,7 @@ function JobForm({
           </span>
           <label>
             Unggah poster (opsional)
-            <input
+            <Input
               type="file"
               className="market-control"
               accept=".jpg,.jpeg,.png"
@@ -439,7 +453,7 @@ function JobForm({
           <legend className="sr-only">Rincian lowongan</legend>
           <label>
             Posisi
-            <input
+            <Input
               className="market-control"
               maxLength={160}
               value={values.title}
@@ -449,7 +463,7 @@ function JobForm({
           </label>
           <label>
             Perusahaan
-            <input
+            <Input
               className="market-control"
               maxLength={160}
               value={values.company}
@@ -459,7 +473,7 @@ function JobForm({
           </label>
           <label>
             Jenis pekerjaan
-            <select
+            <NativeSelect
               className="market-control"
               value={values.kind}
               onChange={(event) => edit("kind", event.target.value as JobKind)}
@@ -469,11 +483,11 @@ function JobForm({
                   {label}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
           <label>
             Tenggat (opsional)
-            <input
+            <Input
               className="market-control"
               type="date"
               value={values.deadline}
@@ -482,7 +496,7 @@ function JobForm({
           </label>
           <label className="form-wide">
             Lokasi kerja
-            <input
+            <Input
               className="market-control"
               maxLength={180}
               value={values.location}
@@ -496,20 +510,21 @@ function JobForm({
                 <h3>Pin lokasi</h3>
                 <p>Pilih titik di peta atau isi koordinat tempat kerja.</p>
               </div>
-              <button
+              <Button
+                variant="plain"
                 className="market-button market-light"
                 type="button"
                 onClick={() => setShowMap((value) => !value)}
               >
                 <MapPin size={16} aria-hidden="true" />{" "}
                 {showMap ? "Sembunyikan peta" : "Pilih di peta"}
-              </button>
+              </Button>
             </div>
             {showMap ? <MapView pins={points} onPick={pick} /> : null}
             <div className="jobs-fields">
               <label>
                 Lintang
-                <input
+                <Input
                   className="market-control"
                   type="number"
                   step="any"
@@ -522,7 +537,7 @@ function JobForm({
               </label>
               <label>
                 Bujur
-                <input
+                <Input
                   className="market-control"
                   type="number"
                   step="any"
@@ -537,7 +552,7 @@ function JobForm({
           </div>
           <label className="form-wide">
             Rincian dan persyaratan
-            <textarea
+            <Textarea
               className="market-control"
               rows={5}
               maxLength={6000}
@@ -547,7 +562,7 @@ function JobForm({
           </label>
           <label className="form-wide">
             Tautan atau email lamaran
-            <input
+            <Input
               className="market-control"
               maxLength={1500}
               value={values.application}
@@ -558,18 +573,24 @@ function JobForm({
         </fieldset>
         {error ? <Alert>{error}</Alert> : null}
         <div className="market-actions">
-          <button className="market-button market-dark" type="submit" disabled={Boolean(busy)}>
+          <Button
+            variant="plain"
+            className="market-button market-dark"
+            type="submit"
+            disabled={Boolean(busy)}
+          >
             {job?.status === "published" ? "Simpan perubahan" : "Terbitkan lowongan"}{" "}
             <ArrowUpRight size={17} aria-hidden="true" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="plain"
             className="market-button market-light"
             type="button"
             disabled={Boolean(busy)}
             onClick={() => void save("draft")}
           >
             {job?.status === "published" ? "Tarik dari publik" : "Simpan draf"}
-          </button>
+          </Button>
           {busy === "save" ? <Loading>Menyimpan lowongan…</Loading> : null}
         </div>
       </form>

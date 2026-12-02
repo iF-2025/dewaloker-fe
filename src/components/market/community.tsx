@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle, MessageCircle, Search, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
@@ -38,7 +40,8 @@ export function ChatButton({ user, name }: { user: string; name?: string }) {
 
   return (
     <div className="network-chat-action">
-      <button
+      <Button
+        variant="plain"
         className="market-button market-light"
         type="button"
         aria-label={name ? "Chat dengan " + name : "Chat"}
@@ -51,7 +54,7 @@ export function ChatButton({ user, name }: { user: string; name?: string }) {
           <MessageCircle size={17} aria-hidden="true" />
         )}{" "}
         Chat
-      </button>
+      </Button>
       {error ? <Alert>{error}</Alert> : null}
     </div>
   );
@@ -116,10 +119,11 @@ function People() {
   }
 
   return (
-    <section className="market-card market-content">
+    <section className="market-content">
       <div className="network-toolbar">
         <div className="network-tabs" aria-label="Filter komunitas">
-          <button
+          <Button
+            variant="plain"
             className="market-button market-light"
             type="button"
             aria-pressed={!following}
@@ -129,8 +133,9 @@ function People() {
             }}
           >
             Semua pengguna
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="plain"
             className="market-button market-light"
             type="button"
             aria-pressed={following}
@@ -140,13 +145,13 @@ function People() {
             }}
           >
             Mengikuti
-          </button>
+          </Button>
         </div>
         <form className="network-search" onSubmit={search} role="search">
           <label className="sr-only" htmlFor="search-people">
             Cari nama pengguna
           </label>
-          <input
+          <Input
             className="market-control"
             name="q"
             id="search-people"
@@ -154,9 +159,14 @@ function People() {
             placeholder="Cari nama pengguna"
             maxLength={100}
           />
-          <button className="market-button market-dark" type="submit" aria-label="Cari pengguna">
+          <Button
+            variant="plain"
+            className="market-button market-dark"
+            type="submit"
+            aria-label="Cari pengguna"
+          >
             <Search size={18} aria-hidden="true" />
-          </button>
+          </Button>
         </form>
       </div>
       {error ? <Alert>{error}</Alert> : null}
@@ -165,9 +175,14 @@ function People() {
       ) : query.isError ? (
         <Alert>
           {message(query.error)}{" "}
-          <button type="button" className="market-text-link" onClick={() => void query.refetch()}>
+          <Button
+            variant="plain"
+            type="button"
+            className="market-text-link"
+            onClick={() => void query.refetch()}
+          >
             Coba lagi
-          </button>
+          </Button>
         </Alert>
       ) : query.data.items.length ? (
         <ul className="network-rows">
@@ -183,7 +198,8 @@ function People() {
                 </div>
               </div>
               <div className="market-actions">
-                <button
+                <Button
+                  variant="plain"
                   className={
                     person.following ? "market-button market-light" : "market-button market-dark"
                   }
@@ -194,7 +210,7 @@ function People() {
                 >
                   <UserPlus size={17} aria-hidden="true" />{" "}
                   {person.following ? "Mengikuti" : "Ikuti"}
-                </button>
+                </Button>
                 <ChatButton user={person.id} name={person.name} />
               </div>
             </li>

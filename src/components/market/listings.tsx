@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -16,7 +19,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { applyHref, kinds, readJob, readJobs } from "@/lib/market-api";
 import { Alert, Loading, message } from "@/components/vacancy/shared";
-import { JobCard } from "./job-card";
+import { JobRow } from "./job-row";
 import { JobApplication } from "./candidate";
 import type { Pin } from "./job-map";
 
@@ -126,14 +129,14 @@ export function Listings({ map = false }: { map?: boolean }) {
         </Link>
       </div>
       <form
-        className="market-filter market-card"
+        className="market-filter"
         key={q + "|" + location + "|" + kind}
         onSubmit={submit}
         role="search"
       >
         <label>
           Posisi atau perusahaan
-          <input
+          <Input
             className="market-control"
             name="q"
             defaultValue={q}
@@ -143,7 +146,7 @@ export function Listings({ map = false }: { map?: boolean }) {
         </label>
         <label>
           Lokasi
-          <input
+          <Input
             className="market-control"
             name="location"
             defaultValue={location}
@@ -153,38 +156,44 @@ export function Listings({ map = false }: { map?: boolean }) {
         </label>
         <label>
           Jenis pekerjaan
-          <select className="market-control" name="kind" defaultValue={kind}>
+          <NativeSelect className="market-control" name="kind" defaultValue={kind}>
             <option value="">Semua jenis</option>
             {Object.entries(kinds).map(([value, title]) => (
               <option key={value} value={value}>
                 {title}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </label>
-        <button type="submit" className="market-button market-dark">
+        <Button variant="plain" type="submit" className="market-button market-dark">
           <Search size={17} aria-hidden="true" /> Cari
-        </button>
+        </Button>
       </form>
       {list.isPending ? <Loading>Memuat lowongan…</Loading> : null}
       {list.isError ? (
         <Alert>
           {message(list.error)}{" "}
-          <button className="market-text-link" type="button" onClick={() => void list.refetch()}>
+          <Button
+            variant="plain"
+            className="market-text-link"
+            type="button"
+            onClick={() => void list.refetch()}
+          >
             Coba lagi
-          </button>
+          </Button>
         </Alert>
       ) : null}
       {map ? (
         <div className="map-layout">
           <MapView pins={pins} focus={focus} />
-          <aside className="market-card map-results">
+          <aside className="map-results">
             <h2>Lokasi lowongan</h2>
             {pins.length ? (
               <ul>
                 {pins.map((pin) => (
                   <li key={pin.id}>
-                    <button
+                    <Button
+                      variant="plain"
                       type="button"
                       aria-pressed={focus?.id === pin.id}
                       onClick={() => setSelected({ id: pin.id })}
@@ -194,7 +203,7 @@ export function Listings({ map = false }: { map?: boolean }) {
                         <strong>{pin.title}</strong>
                         <small>{pin.caption}</small>
                       </span>
-                    </button>
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -205,9 +214,9 @@ export function Listings({ map = false }: { map?: boolean }) {
         </div>
       ) : list.data ? (
         jobs.length ? (
-          <div className="job-cards">
+          <div className="job-list">
             {jobs.map((job) => (
-              <JobCard key={job.id} job={job} />
+              <JobRow key={job.id} job={job} />
             ))}
           </div>
         ) : (
@@ -239,7 +248,7 @@ export function Listings({ map = false }: { map?: boolean }) {
 
 function EmptyJobs() {
   return (
-    <div className="market-card market-empty">
+    <div className="market-empty">
       <span className="market-icon">
         <BriefcaseBusiness size={23} aria-hidden="true" />
       </span>
@@ -284,11 +293,11 @@ export function JobDetail({ id }: { id: string }) {
             </a>
           </div>
           <div className="market-detail-grid">
-            <article className="market-card market-content">
+            <article className="market-content">
               <h2>Rincian pekerjaan</h2>
               <p className="keep-breaks">{job.requirements}</p>
             </article>
-            <aside className="market-card market-content">
+            <aside className="market-content">
               <h2>Informasi lowongan</h2>
               <dl>
                 <dt>Lokasi</dt>

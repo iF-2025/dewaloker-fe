@@ -7,15 +7,21 @@
   --color-ink: #202c44;
   --color-muted: #65718a;
   --color-canvas: #f6f8fc;
-  --color-line: #e3e8f2;
   --color-success: #246547;
   --color-success-soft: #edf7f0;
   --color-danger: #ad303e;
+  --color-background: #fbfbf7;
+  --color-foreground: #172b24;
+  --color-primary: #153e31;
+  --color-primary-foreground: #fff;
+  --color-accent: #e9efe6;
+  --color-accent-foreground: #24553e;
+  --color-control: #edf0e9;
 }
 
 body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-sans);
 }
 button,
@@ -24,11 +30,11 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 :focus-visible {
-  outline: 3px solid #829cee;
-  outline-offset: 4px;
+  outline: 2px solid #397a60;
+  outline-offset: 3px;
 }
 ::selection {
-  background: #dce5ff;
+  background: #deeddf;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -38,4 +44,11 @@ a {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+[data-slot="button"]:not(:disabled),
+[data-slot="checkbox"]:not(:disabled),
+[data-slot="radio-group-item"]:not(:disabled),
+[data-slot="tabs-trigger"]:not(:disabled) {
+  cursor: pointer;
 }

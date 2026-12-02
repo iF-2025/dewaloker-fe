@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { ArrowRight, BriefcaseBusiness, FileText, MapPin, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,15 +26,15 @@ export default function Home() {
               <label className="sr-only" htmlFor="hero-search">
                 Cari posisi, perusahaan, atau kota
               </label>
-              <input
+              <Input
                 id="hero-search"
                 name="q"
                 maxLength={100}
                 placeholder="Posisi, perusahaan, atau kota"
               />
-              <button className="market-button market-dark" type="submit">
+              <Button variant="plain" className="market-button market-dark" type="submit">
                 Cari lowongan <ArrowRight size={17} aria-hidden="true" />
-              </button>
+              </Button>
             </form>
             <div className="hero-shortcuts">
               <Link href="/peta">
@@ -58,7 +60,6 @@ export default function Home() {
         <div className="market-heading">
           <div>
             <h2>Lowongan terbaru</h2>
-            <p>Jelajahi posisi yang sedang dibuka.</p>
           </div>
           <Link href="/lowongan" className="market-text-link">
             Lihat semua <ArrowRight size={17} aria-hidden="true" />
@@ -74,7 +75,7 @@ export default function Home() {
         <LatestJobs />
       </section>
       <section className="market-shell market-section service-pair" aria-label="Layanan Dewaloker">
-        <article className="market-card service-box">
+        <article className="service-intro">
           <span className="market-icon">
             <FileText size={22} aria-hidden="true" />
           </span>
@@ -84,7 +85,7 @@ export default function Home() {
             Coba analisis CV <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </article>
-        <article className="market-card service-box">
+        <article className="service-intro">
           <span className="market-icon">
             <BriefcaseBusiness size={22} aria-hidden="true" />
           </span>

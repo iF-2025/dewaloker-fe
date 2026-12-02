@@ -1,13 +1,11 @@
 .market-site {
-  --market-bg: #fcfbf6;
-  --market-surface: #fffefa;
-  --market-card: #fff;
-  --market-text: #17342b;
+  --market-bg: var(--color-background);
+  --market-surface: var(--color-background);
+  --market-text: var(--color-foreground);
   --market-muted: #4d6258;
-  --market-line: #dce5db;
   --market-green: #155a43;
-  --market-deep: #143c30;
-  --market-tint: #eaf3e9;
+  --market-deep: var(--color-primary);
+  --market-tint: var(--color-accent);
   background: var(--market-bg);
   color: var(--market-text);
   min-height: 100dvh;
@@ -18,11 +16,10 @@
   flex: 1;
 }
 .market-shell {
-  width: min(100% - 48px, 1240px);
+  width: min(100% - 56px, 1160px);
   margin-inline: auto;
 }
 .market-top {
-  border-bottom: 1px solid var(--market-line);
   background: var(--market-surface);
 }
 .market-header,
@@ -102,7 +99,6 @@
   padding: 9px 14px;
   font-size: 0.88rem;
   font-weight: 720;
-  border: 1px solid transparent;
   text-align: center;
   transition:
     background 160ms,
@@ -122,13 +118,12 @@
   color: var(--market-green);
 }
 .market-light {
-  background: var(--market-card);
+  background: var(--market-tint);
   color: var(--market-green);
-  border-color: var(--market-line);
 }
 .market-light:hover:not(:disabled),
 .market-plain:hover:not(:disabled) {
-  background: var(--market-tint);
+  background: #e0e9df;
 }
 .market-text-link {
   display: inline-flex;
@@ -145,7 +140,7 @@
 }
 
 .market-hero {
-  background: #eef3e7;
+  background: #eef1e9;
   padding-block: clamp(32px, 6vw, 79px);
 }
 .hero-grid {
@@ -155,7 +150,7 @@
   gap: clamp(25px, 4.5vw, 73px);
 }
 .hero-copy h1 {
-  font-size: clamp(3.1rem, 6.2vw, 6.55rem);
+  font-size: clamp(3.1rem, 5.8vw, 5.85rem);
   line-height: 0.96;
   letter-spacing: -0.077em;
   font-weight: 780;
@@ -178,7 +173,6 @@
   align-items: center;
   gap: 8px;
   padding: 5px 5px 5px 12px;
-  border: 1px solid #c6d9c9;
   border-radius: 12px;
   background: white;
   color: var(--market-green);
@@ -218,7 +212,7 @@
 .hero-photo {
   position: relative;
   aspect-ratio: 1.2;
-  border-radius: 21px;
+  border-radius: 4px;
   overflow: hidden;
   background: #d5e6d6;
 }
@@ -227,7 +221,7 @@
   object-position: 59% center;
 }
 .market-section {
-  padding-block: clamp(26px, 4.5vw, 65px);
+  padding-block: clamp(32px, 5vw, 70px);
 }
 .market-section + .market-section {
   padding-top: 0;
@@ -238,7 +232,7 @@
   align-items: end;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 19px;
+  margin-bottom: 28px;
 }
 .market-heading h1 {
   font-size: clamp(2.25rem, 5vw, 4.35rem);
@@ -248,7 +242,7 @@
   overflow-wrap: anywhere;
 }
 .market-heading h2,
-.service-box h2 {
+.service-intro h2 {
   font-size: clamp(1.58rem, 2.8vw, 2.32rem);
   letter-spacing: -0.051em;
   font-weight: 750;
@@ -257,16 +251,10 @@
 .market-heading p,
 .market-content > p,
 .market-form > p,
-.service-box > p {
+.service-intro > p {
   color: var(--market-muted);
   line-height: 1.55;
   margin-top: 7px;
-}
-.market-card {
-  border: 1px solid var(--market-line);
-  border-radius: 14px;
-  background: var(--market-card);
-  min-width: 0;
 }
 .market-chips {
   display: flex;
@@ -277,7 +265,6 @@
 .market-chips a,
 .market-chips span,
 .market-tag {
-  border: 1px solid var(--market-line);
   background: var(--market-tint);
   color: var(--market-green);
   border-radius: 22px;
@@ -288,9 +275,9 @@
   width: fit-content;
 }
 .market-chips a {
-  background: white;
-  min-height: 43px;
-  padding: 10px 13px;
+  background: transparent;
+  min-height: 44px;
+  padding: 12px 10px;
 }
 .market-chips a:hover {
   background: var(--market-tint);
@@ -300,22 +287,20 @@
   background: #fff2dd;
   color: #775128;
 }
-.job-cards {
+.job-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 4px;
+  max-width: 950px;
 }
-.job-card {
-  padding: 17px;
+.job-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(88px, 0.55fr);
+  align-items: center;
+  gap: 10px 24px;
+  min-width: 0;
+  padding-block: 12px;
 }
-.job-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 9px;
-  margin-bottom: 15px;
-}
-.job-card h3 a {
+.job-row h3 a {
   font-size: 1.12rem;
   font-weight: 735;
   letter-spacing: -0.035em;
@@ -324,31 +309,39 @@
   gap: 7px;
   overflow-wrap: anywhere;
 }
-.job-card h3 a:hover {
+.job-row h3 a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.job-card h3 a svg {
+.job-row h3 a svg {
   flex: none;
   margin-top: 4px;
 }
-.job-card p {
+.job-row p {
   color: var(--market-muted);
   font-size: 0.9rem;
   margin-top: 5px;
   overflow-wrap: anywhere;
 }
-.job-card .job-location {
+.job-row .job-location {
   display: flex;
   gap: 6px;
   align-items: center;
-  margin-top: 12px;
+  margin-top: 0;
+}
+.job-location svg {
+  flex: none;
+  color: var(--market-green);
+}
+.job-row .job-kind {
+  margin-top: 0;
+  font-size: 0.81rem;
 }
 .market-empty {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 23px;
+  padding-block: 15px;
   flex-wrap: wrap;
 }
 .market-empty > div {
@@ -369,22 +362,21 @@
 .cv-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
+  column-gap: clamp(24px, 5.5vw, 84px);
+  row-gap: 38px;
 }
-.service-box {
-  padding: clamp(18px, 3vw, 31px);
-  background: #f0f5ea;
+.service-intro {
+  max-width: 48ch;
 }
-.service-box h2 {
+.service-intro h2 {
   margin-top: 13px;
 }
-.service-box .market-text-link {
+.service-intro .market-text-link {
   margin-top: 11px;
 }
 .market-footer {
-  border-top: 1px solid var(--market-line);
-  background: var(--market-surface);
-  margin-top: 18px;
+  background: #eef1e9;
+  margin-top: clamp(20px, 3vw, 44px);
 }
 .market-footer nav {
   gap: 18px;
@@ -395,7 +387,7 @@
 
 .market-content,
 .market-form {
-  padding: clamp(16px, 2.8vw, 26px);
+  min-width: 0;
 }
 .market-form h1 {
   font-size: clamp(1.95rem, 4vw, 2.9rem);
@@ -420,24 +412,20 @@
   width: 100%;
   min-width: 0;
   min-height: 45px;
-  padding: 9px 11px;
+  padding: 9px 12px;
   color: var(--market-text);
-  background: white;
-  border: 1px solid #c6d4c9;
-  border-radius: 8px;
+  background: var(--color-control);
+  border-radius: 6px;
   font-size: 1rem;
+  font-weight: 440;
 }
 .market-control::placeholder {
   color: #65786c;
-}
-.market-control:focus {
-  border-color: var(--market-green);
 }
 .market-control[type="file"] {
   font-size: 0.84rem;
 }
 .market-control[type="file"]::file-selector-button {
-  border: 1px solid var(--market-line);
   border-radius: 5px;
   background: var(--market-tint);
   color: var(--market-green);
@@ -456,8 +444,7 @@
   gap: 12px;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
   align-items: end;
-  padding: 13px;
-  margin-bottom: 19px;
+  margin-bottom: 32px;
 }
 .market-pagination {
   display: flex;
@@ -473,7 +460,7 @@
 .map-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(250px, 1fr);
-  gap: 15px;
+  gap: clamp(26px, 4vw, 60px);
   align-items: start;
 }
 .detail-heading {
@@ -502,8 +489,7 @@
 .job-map {
   position: relative;
   min-width: 0;
-  border: 1px solid var(--market-line);
-  border-radius: 14px;
+  border-radius: 4px;
   background: #e3ebe0;
   overflow: hidden;
   isolation: isolate;
@@ -515,7 +501,6 @@
 .map-loading {
   display: grid;
   place-items: center;
-  border: 1px solid var(--market-line);
   border-radius: 14px;
   background: var(--market-tint);
 }
@@ -540,7 +525,7 @@
   pointer-events: none;
 }
 .map-results {
-  padding: 14px;
+  min-width: 0;
 }
 .map-results h2 {
   font-size: 1.09rem;
@@ -554,9 +539,6 @@
 .map-results ul {
   max-height: 520px;
   overflow: auto;
-}
-.map-results li + li {
-  border-top: 1px solid var(--market-line);
 }
 .map-results li button {
   display: flex;
@@ -588,10 +570,8 @@
   width: 25px;
   height: 25px;
   transform: translate(9px, 5px) rotate(-45deg);
-  border: 2px solid white;
   border-radius: 50% 50% 50% 2px;
   background: #126149;
-  box-shadow: 0 2px 6px #142a2480;
 }
 .job-pin::after {
   content: "";
@@ -600,7 +580,7 @@
   height: 7px;
   width: 7px;
   border-radius: 50%;
-  margin: 7px;
+  margin: 9px;
 }
 .job-popup {
   min-width: 155px;
@@ -623,20 +603,19 @@
   margin-top: 4px;
 }
 .job-popup-entry + .job-popup-entry {
-  border-top: 1px solid #dce5db;
   padding-top: 7px;
 }
 
 .auth-page {
-  min-height: min(680px, 74vh);
+  min-height: min(640px, 72vh);
 }
-.auth-card,
-.access-card,
+.account-form,
+.access-prompt,
 .cv-form,
 .hr-editor {
   max-width: 740px;
 }
-.auth-card {
+.account-form {
   max-width: 520px;
   margin-inline: auto;
 }
@@ -651,19 +630,14 @@
   color: var(--market-muted);
 }
 .role-picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 15px;
-  border: 1px solid var(--market-line);
-  border-radius: 8px;
-  padding: 9px;
+  min-width: 0;
 }
 .role-picker legend {
   font-size: 0.875rem;
   font-weight: 690;
-  padding-inline: 4px;
 }
-.role-picker label {
+.role-option,
+.role-option label {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -674,21 +648,16 @@
   width: 100%;
   font-size: 0.82rem;
 }
-.role-picker input {
-  accent-color: var(--market-green);
-}
-.access-card .market-icon {
+.access-prompt .market-icon {
   margin-bottom: 10px;
 }
-.access-card .market-actions,
-.access-card > a {
+.access-prompt .market-actions,
+.access-prompt > a {
   margin-top: 13px;
 }
 .market-upload {
-  border: 1px dashed #9dbda6;
-  border-radius: 10px;
-  background: #f3f8f2;
-  padding: 12px;
+  display: grid;
+  gap: 8px;
 }
 .cv-results {
   margin-top: 26px;
@@ -703,7 +672,6 @@
 .cv-checks li,
 .cv-tips li {
   padding: 9px 0;
-  border-top: 1px solid var(--market-line);
 }
 .cv-checks li {
   display: grid;
@@ -731,7 +699,6 @@
   max-width: 880px;
 }
 .hr-jobs li {
-  border-top: 1px solid var(--market-line);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
@@ -757,19 +724,13 @@
 .poster-upload {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid var(--market-line);
-  background: var(--market-tint);
+  gap: 12px;
 }
 .poster-upload label {
   flex: 1;
 }
 .map-pick-box {
-  border: 1px solid var(--market-line);
-  border-radius: 10px;
-  padding: 12px;
+  margin-block: 12px;
 }
 .map-pick-box .market-heading {
   margin-bottom: 11px;
@@ -789,7 +750,7 @@
 }
 @media (max-width: 740px) {
   .market-shell {
-    width: min(100% - 30px, 1240px);
+    width: min(100% - 32px, 1160px);
   }
   .market-header {
     gap: 5px;
@@ -809,13 +770,13 @@
     order: 3;
     width: 100%;
     justify-content: space-between;
-    border-top: 1px solid var(--market-line);
   }
-  .market-header .market-button {
+  .market-header .market-button,
+  .market-header .header-action {
     padding-inline: 7px;
     font-size: 0.78rem;
   }
-  .market-header .market-dark > svg {
+  .market-header .header-action > svg {
     display: none;
   }
   .market-header .market-actions {
@@ -832,7 +793,6 @@
   .hero-photo {
     aspect-ratio: 1.62;
   }
-  .job-cards,
   .market-filter {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -850,7 +810,6 @@
   }
 }
 @media (max-width: 450px) {
-  .job-cards,
   .service-pair,
   .cv-grid,
   .market-filter {
@@ -874,5 +833,34 @@
   }
   .market-footer nav {
     gap: 10px;
+  }
+}
+
+.market-control[data-slot="native-select"] {
+  padding-right: 36px;
+}
+.job-map .leaflet-bar,
+.job-map .leaflet-bar a,
+.job-map .leaflet-popup-content-wrapper,
+.job-map .leaflet-popup-tip {
+  border: 0;
+  box-shadow: none;
+}
+.job-map .leaflet-bar a {
+  margin-bottom: 2px;
+}
+.job-map .leaflet-marker-icon:focus-visible,
+.job-map a:focus-visible {
+  outline: 2px solid var(--market-green);
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .job-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+  .job-row > div {
+    grid-column: 1 / -1;
   }
 }

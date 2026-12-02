@@ -1,5 +1,9 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, BriefcaseBusiness, FileText, LogIn, LogOut, UserRound } from "lucide-react";
 import Link from "next/link";
@@ -28,7 +32,7 @@ export function AccountGate({
   const signup = new URLSearchParams(query);
   signup.set("mode", "daftar");
   return (
-    <section className="market-card market-content access-card">
+    <section className="market-content access-prompt">
       <span className="market-icon">
         <LogIn size={23} aria-hidden="true" />
       </span>
@@ -122,15 +126,20 @@ export function AccountPage() {
       ) : query.isError ? (
         <Alert>
           {message(query.error)}{" "}
-          <button className="market-text-link" type="button" onClick={() => void query.refetch()}>
+          <Button
+            variant="plain"
+            className="market-text-link"
+            type="button"
+            onClick={() => void query.refetch()}
+          >
             Coba lagi
-          </button>
+          </Button>
         </Alert>
       ) : query.data ? (
         <AccountDetails account={query.data} onExit={() => void exit()} busy={busy} error={error} />
       ) : (
         <form
-          className="market-card market-form auth-card"
+          className="market-form account-form"
           key={signup ? "signup" : "signin"}
           onSubmit={submit}
         >
@@ -146,7 +155,7 @@ export function AccountPage() {
           {signup ? (
             <label>
               Nama lengkap
-              <input
+              <Input
                 className="market-control"
                 name="name"
                 autoComplete="name"
@@ -158,7 +167,7 @@ export function AccountPage() {
           ) : null}
           <label>
             Email
-            <input
+            <Input
               className="market-control"
               name="email"
               type="email"
@@ -170,7 +179,7 @@ export function AccountPage() {
           </label>
           <label>
             Kata sandi
-            <input
+            <Input
               className="market-control"
               name="password"
               type="password"
@@ -183,29 +192,35 @@ export function AccountPage() {
           </label>
           {signup ? (
             <fieldset className="role-picker">
-              <legend>Jenis akun</legend>
-              <label>
-                <input
-                  type="radio"
-                  name="role"
-                  value="seeker"
-                  defaultChecked={!hr}
-                  disabled={busy}
-                />{" "}
-                Pencari kerja
-              </label>
-              <label>
-                <input type="radio" name="role" value="hr" defaultChecked={hr} disabled={busy} /> HR
-                / Perekrut
-              </label>
+              <legend id="account-role-label">Jenis akun</legend>
+              <RadioGroup
+                name="role"
+                aria-labelledby="account-role-label"
+                defaultValue={hr ? "hr" : "seeker"}
+                disabled={busy}
+              >
+                <div className="role-option">
+                  <RadioGroupItem id="account-role-seeker" value="seeker" />
+                  <Label htmlFor="account-role-seeker">Pencari kerja</Label>
+                </div>
+                <div className="role-option">
+                  <RadioGroupItem id="account-role-hr" value="hr" />
+                  <Label htmlFor="account-role-hr">HR / Perekrut</Label>
+                </div>
+              </RadioGroup>
               <p>Gunakan minimal 10 karakter untuk kata sandi.</p>
             </fieldset>
           ) : null}
           {error ? <Alert>{error}</Alert> : null}
-          <button className="market-button market-dark" type="submit" disabled={busy}>
+          <Button
+            variant="plain"
+            className="market-button market-dark"
+            type="submit"
+            disabled={busy}
+          >
             {busy ? "Memproses…" : signup ? "Buat akun" : "Masuk"}{" "}
             <ArrowRight size={17} aria-hidden="true" />
-          </button>
+          </Button>
           <p>
             {signup ? "Sudah punya akun?" : "Belum punya akun?"}{" "}
             <Link className="market-text-link" href={"/akun" + (toggle.size ? "?" + toggle : "")}>
@@ -230,7 +245,7 @@ function AccountDetails({
   error: string;
 }) {
   return (
-    <section className="market-card market-form auth-card">
+    <section className="market-form account-form">
       <span className="market-icon">
         <UserRound size={24} aria-hidden="true" />
       </span>
@@ -254,9 +269,15 @@ function AccountDetails({
         </Link>
       </div>
       {error ? <Alert>{error}</Alert> : null}
-      <button className="market-button market-plain" type="button" onClick={onExit} disabled={busy}>
+      <Button
+        variant="plain"
+        className="market-button market-plain"
+        type="button"
+        onClick={onExit}
+        disabled={busy}
+      >
         <LogOut size={16} aria-hidden="true" /> {busy ? "Memproses…" : "Keluar"}
-      </button>
+      </Button>
     </section>
   );
 }

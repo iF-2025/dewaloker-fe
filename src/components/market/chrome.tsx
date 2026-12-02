@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -45,13 +46,15 @@ export function PublicHeader() {
           <Link href="/akun" className="market-button market-plain">
             {account.data ? "Akun" : "Masuk"}
           </Link>
-          <Link
-            href={account.data?.role === "seeker" ? "/pelamar" : "/hr"}
-            className="market-button market-dark"
-          >
-            {account.data ? "Dasbor" : "Pasang lowongan"}{" "}
-            <ArrowUpRight aria-hidden="true" size={15} />
-          </Link>
+          <Button asChild>
+            <Link
+              href={account.data?.role === "seeker" ? "/pelamar" : "/hr"}
+              className="header-action"
+            >
+              {account.data ? "Dasbor" : "Pasang lowongan"}
+              <ArrowUpRight aria-hidden="true" size={15} />
+            </Link>
+          </Button>
         </div>
       </div>
     </header>
