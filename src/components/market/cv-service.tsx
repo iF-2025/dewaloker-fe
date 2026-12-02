@@ -46,14 +46,8 @@ export function CVService() {
   return (
     <section
       className={`market-shell market-section cv-page${account.data ? "" : " cv-page-guest"}`}
-      aria-labelledby="cv-page-title"
+      aria-labelledby={account.data ? "cv-page-title" : undefined}
     >
-      <div className="market-heading">
-        <div>
-          <h1 id="cv-page-title">Analisis CV</h1>
-          <p>Periksa isi CV dan temukan bagian yang bisa diperkuat sebelum melamar.</p>
-        </div>
-      </div>
       {account.isPending ? (
         <Loading>Memeriksa akun…</Loading>
       ) : account.isError ? (
@@ -62,6 +56,12 @@ export function CVService() {
         <AccountGate purpose="menganalisis CV" next="/analisis-cv" />
       ) : (
         <>
+          <div className="market-heading">
+            <div>
+              <h1 id="cv-page-title">Analisis CV</h1>
+              <p>Periksa isi CV dan temukan bagian yang bisa diperkuat sebelum melamar.</p>
+            </div>
+          </div>
           <form className="market-form cv-form" onSubmit={analyze}>
             <h2>Unggah CV</h2>
             <p>

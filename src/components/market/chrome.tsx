@@ -15,10 +15,17 @@ const links = [
 
 export function PublicHeader() {
   const path = usePathname();
-  const account = useMarketAccount();
-  const navigation = account.data
-    ? [...links, ["/komunitas", "Komunitas"], ["/chat", "Chat"]]
-    : links;
+  const { data: account } = useMarketAccount();
+  const navigation = account ? [...links, ["/komunitas", "Komunitas"], ["/chat", "Chat"]] : links;
+  const accountLabel = account ? "Akun" : "Masuk";
+  const dashboardLabel = account ? "Dasbor" : "Pasang lowongan";
+  const dashboardHref = account?.role === "seeker" ? "/pelamar" : "/hr";
+  const mobileLinks = [
+    ["/", "Beranda"],
+    ...navigation,
+    ["/akun", accountLabel],
+    [dashboardHref, dashboardLabel],
+  ] as const;
   const currentPage = (href: string) =>
     path === href || (href !== "/" && path.startsWith(href + "/")) ? "page" : undefined;
 
@@ -36,12 +43,12 @@ export function PublicHeader() {
               </Button>
             </DropdownMenu.Trigger>
             <DropdownMenu.Content
-              align="start"
+              align="end"
               sideOffset={6}
               collisionPadding={12}
               className="mobile-menu"
             >
-              {([["/", "Beranda"], ...navigation] as const).map(([href, label]) => (
+              {mobileLinks.map(([href, label]) => (
                 <DropdownMenu.Item key={href} className="mobile-menu-link" asChild>
                   <Link href={href} aria-current={currentPage(href)}>
                     {label}
@@ -60,14 +67,11 @@ export function PublicHeader() {
         </nav>
         <div className="market-actions">
           <Link href="/akun" className="market-button market-plain">
-            {account.data ? "Akun" : "Masuk"}
+            {accountLabel}
           </Link>
           <Button asChild>
-            <Link
-              href={account.data?.role === "seeker" ? "/pelamar" : "/hr"}
-              className="header-action"
-            >
-              {account.data ? "Dasbor" : "Pasang lowongan"}
+            <Link href={dashboardHref}>
+              {dashboardLabel}
               <ArrowUpRight aria-hidden="true" size={15} />
             </Link>
           </Button>

@@ -29,6 +29,7 @@ export function AccountGate({
   hr?: boolean;
 }) {
   const cv = next === "/analisis-cv";
+  const Heading = cv ? "h1" : "h2";
   const query = new URLSearchParams({ next, ...(hr ? { role: "hr" } : {}) });
   const signup = new URLSearchParams(query);
   signup.set("mode", "daftar");
@@ -39,7 +40,7 @@ export function AccountGate({
           <LogIn size={23} aria-hidden="true" />
         </span>
       )}
-      <h2>Masuk untuk {purpose}</h2>
+      <Heading>Masuk untuk {purpose}</Heading>
       <p>
         {hr
           ? "Buat akun HR untuk memasang lowongan dan mengelola pin lokasi."
