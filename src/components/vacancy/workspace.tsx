@@ -4,10 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowDownRight,
   ArrowRight,
   BookOpen,
-  Check,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
@@ -169,7 +167,6 @@ function Login({ onSignedIn }: { onSignedIn: (user: Session) => void }) {
                 <small>Teks atau poster</small>
               </div>
             </div>
-            <ArrowDownRight size={28} className="preview-arrow" />
             <div className="preview-document">
               <span className="preview-icon">
                 <ClipboardList size={23} />
@@ -178,7 +175,6 @@ function Login({ onSignedIn }: { onSignedIn: (user: Session) => void }) {
                 <strong>Draf terstruktur</strong>
                 <small>6 kolom dengan kutipan sumber</small>
               </div>
-              <Check className="preview-check" size={20} />
             </div>
           </div>
         </div>

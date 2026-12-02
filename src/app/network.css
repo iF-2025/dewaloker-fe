@@ -231,14 +231,6 @@
   .network-overview > .market-actions {
     margin-left: 0;
   }
-  .market-header > .market-links {
-    justify-content: flex-start;
-    column-gap: clamp(8px, 2.35vw, 14px);
-    row-gap: 0;
-  }
-  .market-header .market-links a {
-    font-size: 0.81rem;
-  }
 }
 @media (max-width: 470px) {
   .network-rows > li {

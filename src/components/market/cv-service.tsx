@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useQueryClient } from "@tanstack/react-query";
-import { Check, Circle, FileCheck2, FileUp, ListChecks, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Alert, Loading, message } from "@/components/vacancy/shared";
@@ -45,10 +44,13 @@ export function CVService() {
   }
 
   return (
-    <section className="market-shell market-section service-page">
+    <section
+      className={`market-shell market-section cv-page${account.data ? "" : " cv-page-guest"}`}
+      aria-labelledby="cv-page-title"
+    >
       <div className="market-heading">
         <div>
-          <h1>Analisis CV</h1>
+          <h1 id="cv-page-title">Analisis CV</h1>
           <p>Periksa isi CV dan temukan bagian yang bisa diperkuat sebelum melamar.</p>
         </div>
       </div>
@@ -61,9 +63,6 @@ export function CVService() {
       ) : (
         <>
           <form className="market-form cv-form" onSubmit={analyze}>
-            <span className="market-icon">
-              <FileUp size={24} aria-hidden="true" />
-            </span>
             <h2>Unggah CV</h2>
             <p>
               PDF teks, DOCX, atau TXT hingga 5 MB. Berkas diproses sementara untuk membuat saran.
@@ -90,7 +89,7 @@ export function CVService() {
                 type="submit"
                 disabled={!file || busy}
               >
-                <Sparkles size={17} aria-hidden="true" /> Analisis CV
+                Analisis CV
               </Button>
               {busy ? <Loading>Membaca dan menganalisis CV…</Loading> : null}
             </div>
@@ -178,17 +177,10 @@ function CVResult({ result }: { result: CVReview }) {
       </div>
       <div className="cv-grid">
         <article className="market-content">
-          <h3>
-            <FileCheck2 size={19} aria-hidden="true" /> Struktur CV
-          </h3>
+          <h3>Struktur CV</h3>
           <ul className="cv-checks">
             {result.sections.map((section) => (
               <li key={section.name}>
-                {section.found ? (
-                  <Check size={17} aria-hidden="true" />
-                ) : (
-                  <Circle size={15} aria-hidden="true" />
-                )}
                 <span>{section.name}</span>
                 <small>{section.found ? "Terdeteksi" : "Bisa ditambahkan"}</small>
               </li>
@@ -196,9 +188,7 @@ function CVResult({ result }: { result: CVReview }) {
           </ul>
         </article>
         <article className="market-content">
-          <h3>
-            <Sparkles size={19} aria-hidden="true" /> Keterampilan terbaca
-          </h3>
+          <h3>Keterampilan terbaca</h3>
           {result.skills.length ? (
             <div className="market-chips">
               {result.skills.map((skill) => (
@@ -210,9 +200,7 @@ function CVResult({ result }: { result: CVReview }) {
           )}
         </article>
         <article className="market-content">
-          <h3>
-            <FileCheck2 size={19} aria-hidden="true" /> Bidang yang relevan
-          </h3>
+          <h3>Bidang yang relevan</h3>
           {result.directions.length ? (
             <ul className="cv-tips">
               {result.directions.map((direction) => (
@@ -230,9 +218,7 @@ function CVResult({ result }: { result: CVReview }) {
           )}
         </article>
         <article className="market-content">
-          <h3>
-            <ListChecks size={19} aria-hidden="true" /> Saran perbaikan
-          </h3>
+          <h3>Saran perbaikan</h3>
           <ul className="cv-tips">
             {result.suggestions.map((tip) => (
               <li key={tip.title}>

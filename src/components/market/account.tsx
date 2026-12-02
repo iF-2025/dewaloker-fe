@@ -28,25 +28,28 @@ export function AccountGate({
   next: string;
   hr?: boolean;
 }) {
+  const cv = next === "/analisis-cv";
   const query = new URLSearchParams({ next, ...(hr ? { role: "hr" } : {}) });
   const signup = new URLSearchParams(query);
   signup.set("mode", "daftar");
   return (
     <section className="market-content access-prompt">
-      <span className="market-icon">
-        <LogIn size={23} aria-hidden="true" />
-      </span>
+      {cv ? null : (
+        <span className="market-icon">
+          <LogIn size={23} aria-hidden="true" />
+        </span>
+      )}
       <h2>Masuk untuk {purpose}</h2>
       <p>
         {hr
           ? "Buat akun HR untuk memasang lowongan dan mengelola pin lokasi."
-          : next === "/analisis-cv"
+          : cv
             ? "Masuk dengan akun Dewaloker untuk mengunggah CV dan melihat saran."
             : "Gunakan akun Dewaloker untuk melanjutkan."}
       </p>
       <div className="market-actions">
         <Link className="market-button market-dark" href={"/akun?" + query}>
-          Masuk <ArrowRight size={16} aria-hidden="true" />
+          Masuk {cv ? null : <ArrowRight size={16} aria-hidden="true" />}
         </Link>
         <Link className="market-button market-light" href={"/akun?" + signup}>
           Buat akun
