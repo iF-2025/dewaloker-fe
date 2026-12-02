@@ -2,21 +2,22 @@
 
 @theme inline {
   --font-sans: var(--font-inter), Arial, sans-serif;
-  --color-brand: #3156cd;
-  --color-brand-dark: #2443a8;
-  --color-ink: #202c44;
-  --color-muted: #65718a;
-  --color-canvas: #f6f8fc;
+  --color-brand: #244bc9;
+  --color-brand-dark: #1739ab;
+  --color-ink: #172847;
+  --color-muted: #4f607c;
+  --color-canvas: #f1f5fe;
   --color-success: #246547;
   --color-success-soft: #edf7f0;
   --color-danger: #ad303e;
-  --color-background: #fbfbf7;
-  --color-foreground: #172b24;
-  --color-primary: #153e31;
+  --color-background: #fafbff;
+  --color-foreground: #172847;
+  --color-primary: #244bc9;
   --color-primary-foreground: #fff;
-  --color-accent: #e9efe6;
-  --color-accent-foreground: #24553e;
-  --color-control: #edf0e9;
+  --color-accent: #e8efff;
+  --color-accent-foreground: #2145a5;
+  --color-control: #eef2fa;
+  --color-section: #edf2fc;
 }
 
 body {
@@ -30,11 +31,11 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 :focus-visible {
-  outline: 2px solid #397a60;
+  outline: 2px solid #335bd8;
   outline-offset: 3px;
 }
 ::selection {
-  background: #deeddf;
+  background: #dce7ff;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

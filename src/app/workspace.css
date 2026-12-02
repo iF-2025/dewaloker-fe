@@ -2,9 +2,9 @@
   --work-bg: var(--color-background);
   --work-surface: var(--color-background);
   --work-ink: var(--color-foreground);
-  --work-muted: #53665e;
+  --work-muted: var(--color-muted);
   --work-accent: var(--color-primary);
-  --work-accent-dark: #125a44;
+  --work-accent-dark: var(--color-brand-dark);
   --work-tint: var(--color-accent);
   --work-danger: #9b332e;
 }
@@ -12,11 +12,9 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
   color: var(--work-ink);
-  font-size: 1.33rem;
-  font-weight: 780;
-  letter-spacing: -0.075em;
+  font-size: 1rem;
+  font-weight: 650;
   line-height: 1.05;
   width: fit-content;
 }
@@ -29,7 +27,6 @@
   font-weight: 550;
   letter-spacing: 0;
 }
-.brand-symbol,
 .tile-icon,
 .avatar,
 .preview-icon {
@@ -39,13 +36,6 @@
   border-radius: 11px;
   width: 40px;
   height: 40px;
-}
-.brand-symbol {
-  background: var(--work-accent);
-  color: white;
-}
-.brand-dot {
-  color: var(--work-accent);
 }
 .tile-icon {
   background: var(--work-tint);
@@ -272,10 +262,10 @@ button:disabled {
   color: var(--work-muted);
 }
 .control[readonly] {
-  background: #f5f8f5;
+  background: #f2f5fc;
 }
 .control:disabled {
-  background: #f3f5f3;
+  background: #f3f5fa;
 }
 textarea.control {
   resize: vertical;
@@ -297,7 +287,7 @@ textarea.control {
   min-height: 75px;
 }
 .draft-row:hover {
-  background: #f6faf7;
+  background: #eef3fd;
 }
 .draft-row time,
 .row-main small {
@@ -480,7 +470,7 @@ label {
   text-align: center;
   color: var(--work-accent-dark);
   border-radius: 11px;
-  background: #f4faf6;
+  background: #f0f4fe;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
@@ -506,7 +496,7 @@ label {
 .poster-preview {
   margin: 14px 0 0;
   border-radius: 10px;
-  background: #f6f8f6;
+  background: #f0f4fa;
   overflow: hidden;
 }
 .poster-preview img {
@@ -590,7 +580,7 @@ label {
 }
 .source-copy pre {
   padding: 12px;
-  background: #f4f7f4;
+  background: #eff3fa;
   border-radius: 8px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -645,7 +635,7 @@ label {
   margin-top: 12px;
   padding: 13px;
   border-radius: 8px;
-  background: #eef7f1;
+  background: #edf2ff;
   font-size: 0.9rem;
 }
 .success-line {
@@ -757,7 +747,7 @@ label {
   letter-spacing: -0.057em;
 }
 .preview-inner > p {
-  color: #cee7dc;
+  color: #dbe6ff;
   max-width: 32ch;
   font-size: 1rem;
   line-height: 1.6;
@@ -779,19 +769,19 @@ label {
 }
 .preview-document small {
   font-size: 0.76rem;
-  color: #cee7dc;
+  color: #dbe6ff;
   display: block;
 }
 .preview-icon {
-  color: #ddf3e5;
+  color: #e5edff;
 }
 .preview-check {
   flex: none;
-  color: #b1dfc9;
+  color: #c3d4ff;
 }
 .preview-arrow {
   margin-left: 10px;
-  color: #b1dfc9;
+  color: #c3d4ff;
 }
 
 @media (max-width: 1000px) {

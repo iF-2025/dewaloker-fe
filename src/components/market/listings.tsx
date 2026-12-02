@@ -16,7 +16,7 @@ import {
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { applyHref, kinds, readJob, readJobs } from "@/lib/market-api";
 import { Alert, Loading, message } from "@/components/vacancy/shared";
 import { JobRow } from "./job-row";
@@ -35,7 +35,11 @@ export const MapView = dynamic(() => import("./job-map"), {
 export function Listings({ map = false }: { map?: boolean }) {
   const params = useSearchParams();
   const router = useRouter();
-  const [selected, setSelected] = useState<{ id: string }>();
+  const [selection, setSelection] = useState<{
+    ids: string[];
+    source: "map" | "list";
+    query: string;
+  }>();
   const route = map ? "/peta" : "/lowongan";
   const q = params.get("q") ?? "";
   const location = params.get("location") ?? "";
@@ -87,9 +91,18 @@ export function Listings({ map = false }: { map?: boolean }) {
       ),
     [jobs],
   );
-  const focus = useMemo(
-    () => selected ?? (deepLink ? { id: deepLink } : undefined),
-    [selected, deepLink],
+  const mapQuery = params.toString();
+  const active = selection?.query === mapQuery ? selection : undefined;
+  const focus = useMemo(() => {
+    const id = active ? (active.source === "list" ? active.ids[0] : undefined) : deepLink;
+    return id ? { id } : undefined;
+  }, [active, deepLink]);
+  const activeIds = active?.ids ?? (deepLink ? [deepLink] : []);
+  const activeJobs = jobs.filter((job) => activeIds.includes(job.id));
+
+  const selectMarker = useCallback(
+    (ids: string[]) => setSelection({ ids, source: "map", query: mapQuery }),
+    [mapQuery],
   );
 
   function pageLink(number: number) {
@@ -105,98 +118,160 @@ export function Listings({ map = false }: { map?: boolean }) {
       const value = data.get(field)?.toString().trim();
       if (value) next.set(field, value);
     }
-    setSelected(undefined);
-    router.push(route + (next.size ? "?" + next : ""));
+    setSelection(undefined);
+    router.push(route + (next.size ? "?" + next : ""), { scroll: !map });
   }
 
-  return (
-    <section className="market-shell market-section listing-page">
-      <div className="market-heading">
-        <div>
-          <h1>{map ? "Peta lowongan" : "Lowongan kerja"}</h1>
-          <p>
-            {map
-              ? "Pilih pin untuk melihat informasi dan buka detail lowongan."
-              : "Cari posisi, perusahaan, atau lokasi yang kamu inginkan."}
-          </p>
-        </div>
-        <Link
-          className="market-button market-light"
-          href={(map ? "/lowongan" : "/peta") + "?" + new URLSearchParams({ q, location, kind })}
+  const locationFilters = (
+    <>
+      <label>
+        Lokasi
+        <Input
+          className="market-control"
+          name="location"
+          defaultValue={location}
+          maxLength={100}
+          placeholder="Kota atau wilayah"
+        />
+      </label>
+      <div className="market-filter-field">
+        <label htmlFor="job-filter-kind">Jenis pekerjaan</label>
+        <NativeSelect
+          id="job-filter-kind"
+          className="market-control"
+          name="kind"
+          defaultValue={kind}
         >
-          {map ? <List size={17} aria-hidden="true" /> : <MapPin size={17} aria-hidden="true" />}{" "}
-          {map ? "Lihat daftar" : "Lihat peta"}
-        </Link>
+          <option value="">Semua jenis</option>
+          {Object.entries(kinds).map(([value, title]) => (
+            <option key={value} value={value}>
+              {title}
+            </option>
+          ))}
+        </NativeSelect>
       </div>
-      <form
-        className="market-filter"
-        key={q + "|" + location + "|" + kind}
-        onSubmit={submit}
-        role="search"
-      >
-        <label>
-          Posisi atau perusahaan
-          <Input
-            className="market-control"
-            name="q"
-            defaultValue={q}
-            maxLength={100}
-            placeholder="Misalnya, staf operasional"
-          />
-        </label>
-        <label>
-          Lokasi
-          <Input
-            className="market-control"
-            name="location"
-            defaultValue={location}
-            maxLength={100}
-            placeholder="Kota atau wilayah"
-          />
-        </label>
-        <label>
-          Jenis pekerjaan
-          <NativeSelect className="market-control" name="kind" defaultValue={kind}>
-            <option value="">Semua jenis</option>
-            {Object.entries(kinds).map(([value, title]) => (
-              <option key={value} value={value}>
-                {title}
-              </option>
-            ))}
-          </NativeSelect>
-        </label>
-        <Button variant="plain" type="submit" className="market-button market-dark">
-          <Search size={17} aria-hidden="true" /> Cari
-        </Button>
-      </form>
-      {list.isPending ? <Loading>Memuat lowongan…</Loading> : null}
-      {list.isError ? (
-        <Alert>
-          {message(list.error)}{" "}
-          <Button
-            variant="plain"
-            className="market-text-link"
-            type="button"
-            onClick={() => void list.refetch()}
-          >
-            Coba lagi
-          </Button>
-        </Alert>
-      ) : null}
+    </>
+  );
+
+  const filterForm = (
+    <form
+      className={map ? "market-filter map-filter" : "market-filter"}
+      key={q + "|" + location + "|" + kind}
+      onSubmit={submit}
+      role="search"
+      aria-label="Cari lowongan"
+    >
+      <label>
+        <span className={map ? "sr-only" : undefined}>Posisi atau perusahaan</span>
+        <Input
+          className="market-control"
+          name="q"
+          defaultValue={q}
+          maxLength={100}
+          placeholder={map ? "Cari posisi atau perusahaan" : "Misalnya, staf operasional"}
+        />
+      </label>
+      {!map ? locationFilters : null}
+      <Button variant="plain" type="submit" className="market-button market-dark">
+        <Search size={17} aria-hidden="true" /> Cari
+      </Button>
       {map ? (
-        <div className="map-layout">
-          <MapView pins={pins} focus={focus} />
-          <aside className="map-results">
-            <h2>Lokasi lowongan</h2>
+        <details className="map-filters" open={Boolean(location || kind)}>
+          <summary>{location || kind ? "Filter aktif" : "Filter lokasi dan jenis"}</summary>
+          <div>{locationFilters}</div>
+        </details>
+      ) : null}
+    </form>
+  );
+
+  const listError = list.isError ? (
+    <Alert>
+      {message(list.error)}{" "}
+      <Button
+        variant="plain"
+        className="market-text-link"
+        type="button"
+        onClick={() => void list.refetch()}
+      >
+        Coba lagi
+      </Button>
+    </Alert>
+  ) : null;
+
+  const pagination =
+    page > 1 || list.data?.has_more ? (
+      <div className="market-pagination">
+        {page > 1 ? (
+          <Link className="market-button market-light" href={pageLink(page - 1)}>
+            <ArrowLeft size={16} aria-hidden="true" /> Sebelumnya
+          </Link>
+        ) : (
+          <span />
+        )}
+        <span>Halaman {page}</span>
+        {list.data?.has_more ? (
+          <Link className="market-button market-light" href={pageLink(page + 1)}>
+            Berikutnya <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        ) : (
+          <span />
+        )}
+      </div>
+    ) : null;
+
+  const alternateView = (
+    <Link
+      className="market-button market-light"
+      href={(map ? "/lowongan" : "/peta") + "?" + new URLSearchParams({ q, location, kind })}
+    >
+      {map ? <List size={17} aria-hidden="true" /> : <MapPin size={17} aria-hidden="true" />}
+      {map ? "Lihat daftar" : "Lihat peta"}
+    </Link>
+  );
+
+  if (map) {
+    return (
+      <section className="map-page" aria-labelledby="map-title">
+        <div className="map-stage">
+          <MapView pins={pins} focus={focus} onMarkerSelect={selectMarker} />
+        </div>
+        <div className="market-shell map-panel">
+          <div className="map-heading">
+            <h1 id="map-title">Peta lowongan</h1>
+            {alternateView}
+          </div>
+          {filterForm}
+          <section className="map-results" aria-labelledby="map-results-title">
+            <h2 id="map-results-title">Lokasi lowongan</h2>
+            <div aria-live="polite">
+              {activeJobs.length ? (
+                <ul className="map-selection" aria-label="Lowongan di pin terpilih">
+                  {activeJobs.map((job) => (
+                    <li key={job.id}>
+                      <Link className="map-selected-link" href={"/lowongan/" + job.id}>
+                        {job.title} <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                      <p>
+                        {job.company} · {job.location} · {kinds[job.kind]}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+            {list.isPending ? <Loading>Memuat lowongan…</Loading> : null}
+            {listError}
             {pins.length ? (
-              <ul>
+              <ul className="map-pin-list">
                 {pins.map((pin) => (
                   <li key={pin.id}>
                     <Button
                       variant="plain"
                       type="button"
-                      aria-pressed={focus?.id === pin.id}
-                      onClick={() => setSelected({ id: pin.id })}
+                      aria-pressed={activeIds.includes(pin.id)}
+                      onClick={() =>
+                        setSelection({ ids: [pin.id], source: "list", query: mapQuery })
+                      }
                     >
                       <MapPin size={19} aria-hidden="true" />
                       <span>
@@ -207,12 +282,29 @@ export function Listings({ map = false }: { map?: boolean }) {
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p>Pin akan tampil saat ada lowongan yang sesuai.</p>
-            )}
-          </aside>
+            ) : list.isSuccess ? (
+              <p>Belum ada lowongan dengan lokasi yang sesuai.</p>
+            ) : null}
+            {pagination}
+          </section>
         </div>
-      ) : list.data ? (
+      </section>
+    );
+  }
+
+  return (
+    <section className="market-shell market-section listing-page">
+      <div className="market-heading">
+        <div>
+          <h1>Lowongan kerja</h1>
+          <p>Cari posisi, perusahaan, atau lokasi yang kamu inginkan.</p>
+        </div>
+        {alternateView}
+      </div>
+      {filterForm}
+      {list.isPending ? <Loading>Memuat lowongan…</Loading> : null}
+      {listError}
+      {list.data ? (
         jobs.length ? (
           <div className="job-list">
             {jobs.map((job) => (
@@ -223,25 +315,7 @@ export function Listings({ map = false }: { map?: boolean }) {
           <EmptyJobs />
         )
       ) : null}
-      {page > 1 || list.data?.has_more ? (
-        <div className="market-pagination">
-          {page > 1 ? (
-            <Link className="market-button market-light" href={pageLink(page - 1)}>
-              <ArrowLeft size={16} aria-hidden="true" /> Sebelumnya
-            </Link>
-          ) : (
-            <span />
-          )}
-          <span>Halaman {page}</span>
-          {list.data?.has_more ? (
-            <Link className="market-button market-light" href={pageLink(page + 1)}>
-              Berikutnya <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          ) : (
-            <span />
-          )}
-        </div>
-      ) : null}
+      {pagination}
     </section>
   );
 }

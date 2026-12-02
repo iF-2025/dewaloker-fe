@@ -22,10 +22,12 @@ export default function JobMap({
   pins,
   focus,
   onPick,
+  onMarkerSelect,
 }: {
   pins: Pin[];
   focus?: { id: string };
   onPick?: (lat: number, lng: number) => void;
+  onMarkerSelect?: (ids: string[]) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -122,6 +124,10 @@ export default function JobMap({
         points.set(pin.id, marker);
       }
       marker.bindPopup(popup, { maxHeight: 230 });
+      if (onMarkerSelect) {
+        const ids = group.map((pin) => pin.id);
+        marker.on("click", () => onMarkerSelect(ids));
+      }
     }
     if (!picking && byLocation.size === 1) {
       instance.setView([pins[0].lat, pins[0].lng], 12);
@@ -134,7 +140,7 @@ export default function JobMap({
     return () => {
       layer.remove();
     };
-  }, [pins, picking]);
+  }, [onMarkerSelect, pins, picking]);
 
   useEffect(() => {
     if (!focus) return;

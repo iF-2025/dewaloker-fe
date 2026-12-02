@@ -8,8 +8,10 @@ export default function MapPage() {
   return (
     <Suspense
       fallback={
-        <div className="market-shell market-section">
-          <Loading />
+        <div className="map-stage">
+          <div className="map-loading">
+            <Loading>Memuat peta…</Loading>
+          </div>
         </div>
       }
     >

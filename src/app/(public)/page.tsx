@@ -56,10 +56,10 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="market-shell market-section">
+      <section className="market-shell market-section home-section" aria-labelledby="latest-jobs">
         <div className="market-heading">
           <div>
-            <h2>Lowongan terbaru</h2>
+            <h2 id="latest-jobs">Lowongan terbaru</h2>
           </div>
           <Link href="/lowongan" className="market-text-link">
             Lihat semua <ArrowRight size={17} aria-hidden="true" />
@@ -74,27 +74,29 @@ export default function Home() {
         </nav>
         <LatestJobs />
       </section>
-      <section className="market-shell market-section service-pair" aria-label="Layanan Dewaloker">
-        <article className="service-intro">
-          <span className="market-icon">
-            <FileText size={22} aria-hidden="true" />
-          </span>
-          <h2>Rapikan CV-mu</h2>
-          <p>Lihat saran untuk struktur, keterampilan, dan pengalaman yang tercantum di CV.</p>
-          <Link href="/analisis-cv" className="market-text-link">
-            Coba analisis CV <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </article>
-        <article className="service-intro">
-          <span className="market-icon">
-            <BriefcaseBusiness size={22} aria-hidden="true" />
-          </span>
-          <h2>Sedang mencari kandidat?</h2>
-          <p>Kelola lowongan dan tandai lokasi kerja supaya pelamar bisa menemukannya di peta.</p>
-          <Link href="/hr" className="market-text-link">
-            Buka ruang HR <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </article>
+      <section className="market-section home-section home-services" aria-label="Layanan Dewaloker">
+        <div className="market-shell service-pair">
+          <article className="service-intro">
+            <span className="market-icon">
+              <FileText size={22} aria-hidden="true" />
+            </span>
+            <h2>Rapikan CV-mu</h2>
+            <p>Lihat saran untuk struktur, keterampilan, dan pengalaman yang tercantum di CV.</p>
+            <Link href="/analisis-cv" className="market-text-link">
+              Coba analisis CV <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </article>
+          <article className="service-intro">
+            <span className="market-icon">
+              <BriefcaseBusiness size={22} aria-hidden="true" />
+            </span>
+            <h2>Sedang mencari kandidat?</h2>
+            <p>Kelola lowongan dan tandai lokasi kerja supaya pelamar bisa menemukannya di peta.</p>
+            <Link href="/hr" className="market-text-link">
+              Buka ruang HR <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </article>
+        </div>
       </section>
     </>
   );

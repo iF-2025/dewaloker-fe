@@ -120,7 +120,7 @@ export function AccountPage() {
   }
 
   return (
-    <section className="market-shell market-section auth-page">
+    <section className="market-shell market-section">
       {query.isPending ? (
         <Loading>Memeriksa akun…</Loading>
       ) : query.isError ? (

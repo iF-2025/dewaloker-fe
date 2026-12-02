@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, CircleAlert, LoaderCircle, ShieldCheck } from "lucide-react";
+import { CircleAlert, LoaderCircle, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { DraftStatus } from "@/lib/vacancy-api";
@@ -6,11 +6,8 @@ import type { DraftStatus } from "@/lib/vacancy-api";
 export function Brand() {
   return (
     <Link href="/admin" className="wordmark" aria-label="Dewaloker, beranda ruang kerja">
-      <span className="brand-symbol">
-        <BriefcaseBusiness size={20} aria-hidden="true" />
-      </span>
       <span>
-        dewaloker<span className="brand-dot">.</span>
+        Dewaloker
         <small>Ruang kerja admin</small>
       </span>
     </Link>

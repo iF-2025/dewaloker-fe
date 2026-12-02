@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMarketAccount } from "@/lib/market-api";
@@ -12,19 +12,6 @@ const links = [
   ["/analisis-cv", "Analisis CV"],
 ] as const;
 
-export function PublicWordmark() {
-  return (
-    <Link href="/" className="market-brand" aria-label="Dewaloker, beranda">
-      <span>
-        <BriefcaseBusiness size={19} aria-hidden="true" />
-      </span>
-      <strong>
-        dewaloker<span>.</span>
-      </strong>
-    </Link>
-  );
-}
-
 export function PublicHeader() {
   const path = usePathname();
   const account = useMarketAccount();
@@ -34,7 +21,9 @@ export function PublicHeader() {
   return (
     <header className="market-top">
       <div className="market-shell market-header">
-        <PublicWordmark />
+        <Link href="/" className="market-home">
+          Dewaloker
+        </Link>
         <nav className="market-links" aria-label="Navigasi utama">
           {navigation.map(([href, label]) => (
             <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
@@ -65,8 +54,8 @@ export function PublicFooter() {
   return (
     <footer className="market-footer">
       <div className="market-shell market-footer-inner">
-        <PublicWordmark />
         <nav aria-label="Navigasi footer">
+          <Link href="/">Beranda</Link>
           {links.map(([href, label]) => (
             <Link key={href} href={href}>
               {label}
