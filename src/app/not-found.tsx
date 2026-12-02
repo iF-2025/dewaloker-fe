@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PublicFooter, PublicHeader } from "@/components/market/chrome";
+import { PublicHeader } from "@/components/market/chrome";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
@@ -20,7 +20,6 @@ export default function NotFound() {
           <Link href="/">Kembali ke beranda</Link>
         </Button>
       </main>
-      <PublicFooter />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, BriefcaseBusiness, FileText, MapPin, Search } from "lucide-react";
+import { ArrowRight, FileText, MapPin, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { LatestJobs } from "@/components/market/latest";
@@ -45,57 +45,81 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-photo">
-            <Image
-              src="/images/career-jakarta.webp"
-              alt="Seorang profesional berjalan di kawasan perkantoran Jakarta"
-              fill
-              sizes="(max-width: 740px) 100vw, 45vw"
-              preload
-            />
-          </div>
+          <figure className="editorial-photo">
+            <div className="hero-photo">
+              <Image
+                src="/images/sudirman-jakarta.webp"
+                alt="Pejalan kaki dan bus di sekitar halte Jalan Sudirman saat senja"
+                fill
+                sizes="(max-width: 740px) 100vw, 46vw"
+                preload
+              />
+            </div>
+            <figcaption>Jalan Sudirman, Jakarta</figcaption>
+          </figure>
         </div>
       </section>
       <section className="market-shell market-section home-section" aria-labelledby="latest-jobs">
-        <div className="market-heading">
+        <div className="home-spread home-jobs">
           <div>
-            <h2 id="latest-jobs">Lowongan terbaru</h2>
+            <div className="market-heading">
+              <h2 id="latest-jobs">Lowongan terbaru</h2>
+              <Link href="/lowongan" className="market-text-link">
+                Lihat semua <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+            <nav className="market-chips" aria-label="Jenis pekerjaan">
+              {Object.entries(kinds).map(([value, label]) => (
+                <Link key={value} href={"/lowongan?kind=" + value}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <LatestJobs />
           </div>
-          <Link href="/lowongan" className="market-text-link">
-            Lihat semua <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          <figure className="editorial-photo">
+            <div className="jobs-photo">
+              <Image
+                src="/images/bundaran-hi-jakarta.webp"
+                alt="Air mancur Bundaran HI dengan latar gedung perkantoran Jakarta"
+                fill
+                sizes="(max-width: 740px) 100vw, 40vw"
+              />
+            </div>
+            <figcaption>Bundaran HI, Jakarta</figcaption>
+          </figure>
         </div>
-        <nav className="market-chips" aria-label="Jenis pekerjaan">
-          {Object.entries(kinds).map(([value, label]) => (
-            <Link key={value} href={"/lowongan?kind=" + value}>
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <LatestJobs />
       </section>
       <section className="market-section home-section home-services" aria-label="Layanan Dewaloker">
-        <div className="market-shell service-pair">
-          <article className="service-intro">
-            <span className="market-icon">
-              <FileText size={22} aria-hidden="true" />
-            </span>
-            <h2>Rapikan CV-mu</h2>
-            <p>Lihat saran untuk struktur, keterampilan, dan pengalaman yang tercantum di CV.</p>
-            <Link href="/analisis-cv" className="market-text-link">
-              Coba analisis CV <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </article>
-          <article className="service-intro">
-            <span className="market-icon">
-              <BriefcaseBusiness size={22} aria-hidden="true" />
-            </span>
-            <h2>Sedang mencari kandidat?</h2>
-            <p>Kelola lowongan dan tandai lokasi kerja supaya pelamar bisa menemukannya di peta.</p>
-            <Link href="/hr" className="market-text-link">
-              Buka ruang HR <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </article>
+        <div className="market-shell home-spread">
+          <div className="editorial-photo">
+            <div className="services-photo">
+              <Image
+                src="/images/menyusun-catatan.webp"
+                alt="Seseorang menulis catatan di samping laptop"
+                fill
+                sizes="(max-width: 740px) 100vw, 44vw"
+              />
+            </div>
+          </div>
+          <div className="home-services-copy">
+            <article className="service-intro">
+              <h2>Rapikan CV-mu</h2>
+              <p>Lihat saran untuk struktur, keterampilan, dan pengalaman yang tercantum di CV.</p>
+              <Link href="/analisis-cv" className="market-text-link">
+                Coba analisis CV <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="service-intro">
+              <h2>Sedang mencari kandidat?</h2>
+              <p>
+                Kelola lowongan dan tandai lokasi kerja supaya pelamar bisa menemukannya di peta.
+              </p>
+              <Link href="/hr" className="market-text-link">
+                Buka ruang HR <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
         </div>
       </section>
     </>

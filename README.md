@@ -37,8 +37,10 @@ npm run build
 
 CI memeriksa TypeScript, ESLint, Prettier, Vitest, dan build. Pipeline pada main memublikasikan image dan menjalankan deploy sesuai konfigurasi GitHub Actions.
 
-## Aset beranda
+## Aset visual
 
-Foto di public/images/career-jakarta.webp dibuat dengan ImageGen bawaan menggunakan prompt berikut.
+- [Jalan Sudirman, Jakarta](https://unsplash.com/photos/a-group-of-people-walking-down-a-sidewalk-next-to-tall-buildings-zCndZHYDVG0) oleh Pradamas Gifarry.
+- [Bundaran HI, Jakarta](https://unsplash.com/photos/people-walking-on-street-during-daytime-FTm9yWZWN68) oleh Afif Ramdhasuma.
+- [Menulis catatan di samping laptop](https://unsplash.com/photos/a-person-writing-on-a-notebook-next-to-a-laptop-mZuZAASFj2E) oleh Carter Hightower.
 
-> Photorealistic editorial website hero photo for an Indonesian career and local jobs platform. A candid pedestrian-level scene of a young Indonesian professional in a neutral light overshirt carrying a canvas shoulder bag walking in a sunny modern mixed-use Jakarta district, glass offices and leafy street in the background. Realistic everyday working life, thoughtful positive neutral expression, warm daylight, nuanced emerald street greenery and warm cream stone. Landscape photo, around 4:3 crop, frame subject and street architecture together, subject slightly right of center, enough visual breathing room, suitable for right-side image area in a clean editorial landing page. No legible signage, lettering, graphics, UI, borders or watermarks.
+Ketiga foto disimpan dalam format WebP dan digunakan berdasarkan [Lisensi Unsplash](https://unsplash.com/license). Instrument Sans dan Instrument Serif memakai SIL Open Font License 1.1. Berkas lisensi ada di direktori public/fonts.

@@ -129,10 +129,11 @@
 }
 .page-heading h1,
 .login-form h1 {
-  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-  font-weight: 740;
-  line-height: 1.12;
-  letter-spacing: -0.052em;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
   overflow-wrap: anywhere;
 }
 .page-heading p,
@@ -741,10 +742,11 @@ label {
   width: 100%;
 }
 .preview-inner h2 {
-  font-weight: 725;
-  font-size: clamp(1.85rem, 3.8vw, 3.55rem);
-  line-height: 1.05;
-  letter-spacing: -0.057em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.1vw, 4.85rem);
+  line-height: 0.98;
+  letter-spacing: -0.023em;
 }
 .preview-inner > p {
   color: #dbe6ff;

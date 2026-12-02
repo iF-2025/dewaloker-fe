@@ -80,21 +80,3 @@ export function PublicHeader() {
     </header>
   );
 }
-
-export function PublicFooter() {
-  return (
-    <footer className="market-footer">
-      <div className="market-shell market-footer-inner">
-        <nav aria-label="Navigasi footer">
-          <Link href="/">Beranda</Link>
-          {links.map(([href, label]) => (
-            <Link key={href} href={href}>
-              {label}
-            </Link>
-          ))}
-          <Link href="/admin">Ruang admin</Link>
-        </nav>
-      </div>
-    </footer>
-  );
-}

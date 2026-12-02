@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), Arial, sans-serif;
   --color-brand: #244bc9;
   --color-brand-dark: #1739ab;
   --color-ink: #172847;
@@ -21,9 +20,10 @@
 }
 
 body {
+  --font-display: var(--font-instrument-serif), Georgia, serif;
   background: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-instrument-sans), Arial, sans-serif;
 }
 button,
 input,

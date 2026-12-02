@@ -1,4 +1,4 @@
-import { PublicFooter, PublicHeader } from "@/components/market/chrome";
+import { PublicHeader } from "@/components/market/chrome";
 import "../network.css";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -9,7 +9,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       </a>
       <PublicHeader />
       <main id="main">{children}</main>
-      <PublicFooter />
     </div>
   );
 }

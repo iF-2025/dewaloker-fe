@@ -6,12 +6,22 @@ import "./workspace.css";
 import "leaflet/dist/leaflet.css";
 import "./market.css";
 
-const inter = localFont({
-  src: "../../public/fonts/inter.woff2",
-  variable: "--font-inter",
+const instrumentSans = localFont({
+  src: "../../public/fonts/instrument-sans.woff2",
+  variable: "--font-instrument-sans",
   display: "swap",
-  weight: "100 900",
+  weight: "400 700",
 });
+
+const instrumentSerif = localFont({
+  src: [
+    { path: "../../public/fonts/instrument-serif.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Dewaloker | Lowongan kerja, peta, dan analisis CV",
   description:
@@ -22,7 +32,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
-      <body className={`${inter.variable} antialiased`}>
+      <body className={`${instrumentSans.variable} ${instrumentSerif.variable} antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>
