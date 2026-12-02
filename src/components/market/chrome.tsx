@@ -1,10 +1,11 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DropdownMenu } from "radix-ui";
+import { Dialog } from "radix-ui";
+import { useEffect, useState } from "react";
 import { useMarketAccount } from "@/lib/market-api";
 
 const links = [
@@ -15,19 +16,25 @@ const links = [
 
 export function PublicHeader() {
   const path = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   const { data: account } = useMarketAccount();
   const navigation = account ? [...links, ["/komunitas", "Komunitas"], ["/chat", "Chat"]] : links;
   const accountLabel = account ? "Akun" : "Masuk";
   const dashboardLabel = account ? "Dasbor" : "Pasang lowongan";
   const dashboardHref = account?.role === "seeker" ? "/pelamar" : "/hr";
-  const mobileLinks = [
-    ["/", "Beranda"],
-    ...navigation,
-    ["/akun", accountLabel],
-    [dashboardHref, dashboardLabel],
-  ] as const;
+  const mobileLinks = [["/", "Beranda"], ...navigation] as const;
   const currentPage = (href: string) =>
     path === href || (href !== "/" && path.startsWith(href + "/")) ? "page" : undefined;
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(width > 740px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [menuOpen]);
 
   return (
     <header className="market-top">
@@ -36,27 +43,56 @@ export function PublicHeader() {
           Dewaloker
         </Link>
         <div className="mobile-market-nav">
-          <DropdownMenu.Root modal={false}>
-            <DropdownMenu.Trigger asChild>
+          <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+            <Dialog.Trigger asChild>
               <Button variant="plain" className="mobile-menu-button" aria-label="Menu navigasi">
                 <Menu size={24} aria-hidden="true" />
               </Button>
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Content
-              align="end"
-              sideOffset={6}
-              collisionPadding={12}
-              className="mobile-menu"
-            >
-              {mobileLinks.map(([href, label]) => (
-                <DropdownMenu.Item key={href} className="mobile-menu-link" asChild>
-                  <Link href={href} aria-current={currentPage(href)}>
-                    {label}
-                  </Link>
-                </DropdownMenu.Item>
-              ))}
-            </DropdownMenu.Content>
-          </DropdownMenu.Root>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="mobile-nav-backdrop" />
+              <Dialog.Content className="mobile-nav-panel" aria-describedby={undefined}>
+                <Dialog.Title className="sr-only">Menu navigasi</Dialog.Title>
+                <div className="mobile-nav-header">
+                  <Dialog.Close asChild>
+                    <Link href="/" className="mobile-nav-home">
+                      Dewaloker
+                    </Link>
+                  </Dialog.Close>
+                  <Dialog.Close asChild>
+                    <Button variant="plain" className="mobile-nav-close" aria-label="Tutup menu">
+                      <X size={25} aria-hidden="true" />
+                    </Button>
+                  </Dialog.Close>
+                </div>
+                <nav className="mobile-nav-links" aria-label="Navigasi utama">
+                  {mobileLinks.map(([href, label]) => (
+                    <Dialog.Close key={href} asChild>
+                      <Link href={href} aria-current={currentPage(href)}>
+                        {label}
+                      </Link>
+                    </Dialog.Close>
+                  ))}
+                </nav>
+                <div className="mobile-nav-actions">
+                  <Dialog.Close asChild>
+                    <Link href="/akun" aria-current={currentPage("/akun")}>
+                      {accountLabel}
+                    </Link>
+                  </Dialog.Close>
+                  <Dialog.Close asChild>
+                    <Link
+                      href={dashboardHref}
+                      className="mobile-nav-primary"
+                      aria-current={currentPage(dashboardHref)}
+                    >
+                      {dashboardLabel}
+                    </Link>
+                  </Dialog.Close>
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
         <nav className="market-links" aria-label="Navigasi utama">
           {navigation.map(([href, label]) => (
