@@ -815,8 +815,10 @@ label {
   }
   .nav-link {
     min-height: 44px;
-    padding: 8px 10px;
+    padding: 8px 6px;
     gap: 6px;
+    flex: 1 1 auto;
+    justify-content: center;
   }
   .workspace-main {
     padding: 25px 14px 43px;
@@ -876,7 +878,11 @@ label {
   }
   .pagination {
     flex-wrap: wrap;
-    padding: 10px;
+    gap: 6px;
+    padding: 10px 0;
+  }
+  .pagination .button {
+    padding-inline: 6px;
   }
 }
 
