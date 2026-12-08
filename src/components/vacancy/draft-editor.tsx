@@ -26,6 +26,7 @@ import {
   type Issue,
 } from "@/lib/vacancy-api";
 import { Alert, Loading, Status, message } from "./shared";
+import { useUnsavedGuard } from "./use-unsaved-guard";
 
 const labels: Record<FieldName, string> = {
   position: "Posisi",
@@ -64,6 +65,7 @@ export function DraftEditor({
   const dirty = fieldNames.some((field) => fields[field] !== draft.fields[field]);
   const isPoster = draft.source_type.startsWith("image/");
   const SourceIcon = isPoster ? FileImage : FileText;
+  useUnsavedGuard(dirty);
 
   async function update(approve: boolean) {
     setAction(approve ? "approval" : "save");

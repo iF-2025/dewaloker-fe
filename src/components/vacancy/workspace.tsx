@@ -250,6 +250,7 @@ function Desktop({ user, onSignedOut }: { user: Session; onSignedOut: () => void
             type="button"
             onClick={() => void exit()}
             disabled={signingOut}
+            data-leaves-page
           >
             <LogOut size={17} aria-hidden="true" /> <span>Keluar</span>
           </Button>
