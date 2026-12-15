@@ -34,9 +34,7 @@ describe("source composer input validation", () => {
     const { user, submit, fetch } = renderComposer();
     if (value) await user.type(screen.getByLabelText("Teks lowongan"), value);
     await submit();
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Masukkan teks lowongan hingga 10.000 karakter.",
-    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Teks lowongan masih kosong.");
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -45,9 +43,7 @@ describe("source composer input validation", () => {
     await user.click(screen.getByLabelText("Teks lowongan"));
     await user.paste("a".repeat(10_001));
     await submit();
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Masukkan teks lowongan hingga 10.000 karakter.",
-    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Teks melebihi 10.000 karakter (10.001).");
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -55,19 +51,26 @@ describe("source composer input validation", () => {
     const { submit, openPoster, fetch } = renderComposer();
     await openPoster();
     await submit();
-    expect(screen.getByRole("alert")).toHaveTextContent("Pilih poster lowongan.");
+    expect(screen.getByRole("alert")).toHaveTextContent("Poster belum dipilih.");
     expect(fetch).not.toHaveBeenCalled();
   });
 
   it.each([
-    ["bukan gambar", fileOf(10, "lowongan.pdf", "application/pdf")],
-    ["di atas 5 MB", fileOf(MAX_BYTES + 1, "besar.png", "image/png")],
-  ])("rejects a file that is %s", async (_, file) => {
+    [
+      "bukan gambar",
+      fileOf(10, "lowongan.pdf", "application/pdf"),
+      "Format berkas tidak didukung.",
+    ],
+    ["kosong", fileOf(0, "kosong.png", "image/png"), "Berkas poster kosong."],
+    [
+      "di atas 5 MB",
+      fileOf(MAX_BYTES + 1, "besar.png", "image/png"),
+      "Ukuran poster melebihi 5 MB.",
+    ],
+  ])("rejects a file that is %s", async (_, file, expected) => {
     const { user, openPoster, fetch } = renderComposer();
     await user.upload(await openPoster(), file);
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Pilih poster JPG atau PNG dengan ukuran maksimal 5 MB.",
-    );
+    expect(screen.getByRole("alert")).toHaveTextContent(expected);
     expect(screen.queryByText(file.name)).not.toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
   });

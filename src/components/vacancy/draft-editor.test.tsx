@@ -36,7 +36,7 @@ const base: Draft = {
   approved_at: null,
 };
 
-function renderEditor(draft: Draft = base) {
+function renderEditor(draft: Draft = base, suggestions = false) {
   const fetch = vi.fn();
   const confirm = vi.fn(() => false);
   const onSaved = vi.fn();
@@ -44,7 +44,9 @@ function renderEditor(draft: Draft = base) {
   vi.stubGlobal("fetch", fetch);
   vi.stubGlobal("confirm", confirm);
   const user = userEvent.setup();
-  render(<DraftEditor draft={draft} onSaved={onSaved} onReload={onReload} />);
+  render(
+    <DraftEditor draft={draft} onSaved={onSaved} onReload={onReload} suggestions={suggestions} />,
+  );
 
   const button = (name: RegExp | string) => screen.getByRole("button", { name });
   async function editPosition(value: string) {
@@ -184,5 +186,64 @@ describe("draft editor unsaved changes guard", () => {
     confirm.mockReturnValue(true);
     await user.click(screen.getByRole("button", { name: "Keluar" }));
     expect(leave).toHaveBeenCalledOnce();
+  });
+});
+
+describe("optional AI suggestions", () => {
+  const tidy = { requirements: "- Lulusan SMA/SMK\n- Bersedia sif", application: "" };
+
+  it("is hidden while the feature is off", () => {
+    renderEditor();
+    expect(screen.queryByRole("button", { name: /Rapikan dengan AI/ })).not.toBeInTheDocument();
+  });
+
+  it("is hidden once the draft is approved", () => {
+    renderEditor({ ...base, status: "approved", approved_at: "2026-12-09T00:00:00Z" }, true);
+    expect(screen.queryByRole("button", { name: /Rapikan dengan AI/ })).not.toBeInTheDocument();
+  });
+
+  it("shows a suggestion and only changes the field after Terapkan", async () => {
+    const { user, fetch, button } = renderEditor(base, true);
+    fetch.mockResolvedValue(respond(200, { suggestions: tidy }));
+    await user.click(button(/Rapikan dengan AI/));
+
+    const [url, init] = fetch.mock.calls[0]!;
+    expect(url).toMatch(/\/drafts\/d1\/suggestions$/);
+    expect(init.method).toBe("POST");
+    expect(await screen.findByText(/Bersedia sif/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Persyaratan")).toHaveValue("Lulusan SMA/SMK");
+    expect(button(/Simpan perubahan/)).toBeDisabled();
+
+    await user.click(button(/Terapkan ke persyaratan/));
+    expect(screen.getByLabelText("Persyaratan")).toHaveValue(tidy.requirements);
+    expect(button(/Simpan perubahan/)).toBeEnabled();
+    expect(button(/Setujui draf/)).toBeDisabled();
+  });
+
+  it("lets the admin ignore a suggestion", async () => {
+    const { user, fetch, button } = renderEditor(base, true);
+    fetch.mockResolvedValue(respond(200, { suggestions: tidy }));
+    await user.click(button(/Rapikan dengan AI/));
+    await user.click(await screen.findByRole("button", { name: "Abaikan" }));
+    expect(screen.queryByText(/Bersedia sif/)).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Persyaratan")).toHaveValue("Lulusan SMA/SMK");
+  });
+
+  it("explains a failure and keeps the draft usable", async () => {
+    const { user, fetch, button } = renderEditor(base, true);
+    fetch.mockResolvedValue(
+      respond(502, {
+        error: { code: "suggestions_unavailable", message: "Saran AI belum tersedia." },
+      }),
+    );
+    await user.click(button(/Rapikan dengan AI/));
+    expect(await screen.findByText("Saran AI belum tersedia.")).toBeInTheDocument();
+    expect(button(/Rapikan dengan AI/)).toBeEnabled();
+  });
+
+  it("needs unsaved edits saved first", async () => {
+    const { button, editPosition } = renderEditor(base, true);
+    await editPosition("Admin Gudang");
+    expect(button(/Rapikan dengan AI/)).toBeDisabled();
   });
 });

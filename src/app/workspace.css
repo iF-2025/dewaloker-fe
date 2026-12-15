@@ -892,3 +892,37 @@ label {
 .workspace-main .source-column {
   row-gap: 30px;
 }
+
+.suggestion-panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--surface-muted, #f3f6fb);
+}
+
+.suggestion-panel strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.suggestion-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.suggestion-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.suggestion-card pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}

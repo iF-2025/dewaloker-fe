@@ -27,6 +27,8 @@ Analisis CV menampilkan rekomendasi lowongan aktif. Pelamar dapat menyimpan kete
 3. Periksa kutipan sumber dan kemungkinan duplikasi. Lengkapi posisi, perusahaan, lokasi, persyaratan, tenggat, dan tujuan lamaran.
 4. Simpan koreksi, lalu pilih **Setujui draf** dan konfirmasi. Gunakan filter **Disetujui** untuk membuka hasilnya lagi.
 
+Panduan lengkap beserta daftar pesan galat ada di [docs/panduan-admin.md](docs/panduan-admin.md).
+
 ## Pemeriksaan
 
 ```sh
