@@ -11,7 +11,8 @@ export type FieldName = (typeof fieldNames)[number];
 export type Fields = Record<FieldName, string>;
 export type DraftStatus = "draft" | "approved";
 export type Issue = { field: FieldName; code: string; message: string };
-export type Session = { username: string };
+export type Session = { username: string; suggestions?: boolean };
+export type Suggestion = { requirements: string; application: string };
 export type DraftSummary = {
   id: string;
   position: string;
@@ -105,6 +106,10 @@ export const saveDraft = (draft: Draft, fields: Fields, approve = false) =>
     "/drafts/" + encodeURIComponent(draft.id) + (approve ? "/approve" : ""),
     json(approve ? "POST" : "PUT", { fields, revision: draft.revision }),
   );
+export const requestSuggestions = (id: string) =>
+  request<{ suggestions: Suggestion }>("/drafts/" + encodeURIComponent(id) + "/suggestions", {
+    method: "POST",
+  }).then((result) => result.suggestions);
 export const posterURL = (id: string) => apiRoot + "/drafts/" + encodeURIComponent(id) + "/poster";
 
 export const dateLabel = (date: string) =>

@@ -287,6 +287,7 @@ function Desktop({ user, onSignedOut }: { user: Session; onSignedOut: () => void
               <DraftEditor
                 key={detail.data.id + ":" + detail.data.revision}
                 draft={detail.data}
+                suggestions={Boolean(user.suggestions)}
                 onSaved={retain}
                 onReload={() => void detail.refetch()}
               />

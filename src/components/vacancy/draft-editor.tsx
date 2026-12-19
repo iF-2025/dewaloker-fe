@@ -12,6 +12,7 @@ import {
   Quote,
   Save,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
@@ -20,10 +21,12 @@ import {
   dateLabel,
   fieldNames,
   posterURL,
+  requestSuggestions,
   saveDraft,
   type Draft,
   type FieldName,
   type Issue,
+  type Suggestion,
 } from "@/lib/vacancy-api";
 import { Alert, Loading, Status, message } from "./shared";
 import { useUnsavedGuard } from "./use-unsaved-guard";
@@ -46,14 +49,18 @@ const limits: Record<FieldName, number> = {
   application: 1500,
 };
 
+const suggestable = ["requirements", "application"] as const;
+
 export function DraftEditor({
   draft,
   onSaved,
   onReload,
+  suggestions = false,
 }: {
   draft: Draft;
   onSaved: (draft: Draft) => void;
   onReload: () => void;
+  suggestions?: boolean;
 }) {
   const [fields, setFields] = useState(draft.fields);
   const [issues, setIssues] = useState<Issue[]>(draft.issues);
@@ -61,6 +68,9 @@ export function DraftEditor({
   const [error, setError] = useState("");
   const [conflict, setConflict] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [suggestion, setSuggestion] = useState<Suggestion>();
+  const [asking, setAsking] = useState(false);
+  const [suggestionError, setSuggestionError] = useState("");
   const readOnly = draft.status === "approved";
   const dirty = fieldNames.some((field) => fields[field] !== draft.fields[field]);
   const isPoster = draft.source_type.startsWith("image/");
@@ -87,6 +97,27 @@ export function DraftEditor({
     } finally {
       setAction(undefined);
     }
+  }
+
+  async function askSuggestion() {
+    setAsking(true);
+    setSuggestion(undefined);
+    setSuggestionError("");
+    try {
+      setSuggestion(await requestSuggestions(draft.id));
+    } catch (failure) {
+      setSuggestionError(message(failure));
+    } finally {
+      setAsking(false);
+    }
+  }
+
+  function applySuggestion(field: (typeof suggestable)[number]) {
+    if (!suggestion) return;
+    setFields((current) => ({ ...current, [field]: suggestion[field] }));
+    setIssues((current) => current.filter((issue) => issue.field !== field));
+    setConfirming(false);
+    setSuggestion((current) => (current ? { ...current, [field]: "" } : current));
   }
 
   function submit(event: FormEvent) {
@@ -156,6 +187,7 @@ export function DraftEditor({
                   setFields((current) => ({ ...current, [field]: event.target.value }));
                   setIssues((current) => current.filter((issue) => issue.field !== field));
                   setConfirming(false);
+                  setSuggestion(undefined);
                 },
               };
               return (
@@ -188,6 +220,75 @@ export function DraftEditor({
               );
             })}
           </fieldset>
+          {suggestions && !readOnly ? (
+            <section className="suggestion-panel" aria-label="Saran AI">
+              <div className="inline-between">
+                <div>
+                  <strong>
+                    <Sparkles size={16} aria-hidden="true" /> Saran AI (opsional)
+                  </strong>
+                  <p className="microcopy">
+                    Merapikan persyaratan dan cara melamar hanya dari teks sumber. Saran tidak
+                    mengubah isian sebelum Anda menerapkannya.
+                  </p>
+                </div>
+                <Button
+                  variant="plain"
+                  className="button button-secondary"
+                  type="button"
+                  disabled={Boolean(action) || asking || dirty || !draft.source_text}
+                  onClick={() => void askSuggestion()}
+                >
+                  Rapikan dengan AI
+                </Button>
+              </div>
+              {dirty ? (
+                <p className="microcopy">Simpan perubahan dulu agar saran memakai isian terbaru.</p>
+              ) : null}
+              {asking ? <Loading>Meminta saran AI…</Loading> : null}
+              {suggestionError ? <Alert>{suggestionError}</Alert> : null}
+              {suggestion &&
+              !suggestable.some(
+                (field) => suggestion[field] && suggestion[field] !== fields[field],
+              ) ? (
+                <p className="microcopy" role="status">
+                  Tidak ada saran baru. Isian Anda sudah rapi.
+                </p>
+              ) : null}
+              {suggestion
+                ? suggestable.map((field) =>
+                    suggestion[field] && suggestion[field] !== fields[field] ? (
+                      <div className="suggestion-card" key={field}>
+                        <h3>{labels[field]}</h3>
+                        <pre>{suggestion[field]}</pre>
+                        <div className="form-actions">
+                          <Button
+                            variant="plain"
+                            className="button button-primary"
+                            type="button"
+                            onClick={() => applySuggestion(field)}
+                          >
+                            Terapkan ke {labels[field].toLowerCase()}
+                          </Button>
+                          <Button
+                            variant="plain"
+                            className="button button-quiet"
+                            type="button"
+                            onClick={() =>
+                              setSuggestion((current) =>
+                                current ? { ...current, [field]: "" } : current,
+                              )
+                            }
+                          >
+                            Abaikan
+                          </Button>
+                        </div>
+                      </div>
+                    ) : null,
+                  )
+                : null}
+            </section>
+          ) : null}
           {error ? (
             <Alert>
               {error}

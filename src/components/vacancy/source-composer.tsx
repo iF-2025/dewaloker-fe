@@ -57,8 +57,18 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
     setPreview("");
     setError("");
     if (!next) return;
-    if (!["image/jpeg", "image/png"].includes(next.type) || next.size > 5 * 1024 * 1024) {
-      setError("Pilih poster JPG atau PNG dengan ukuran maksimal 5 MB.");
+    if (!["image/jpeg", "image/png"].includes(next.type)) {
+      setError(
+        "Format berkas tidak didukung. Ubah poster menjadi JPG atau PNG, lalu pilih kembali.",
+      );
+      return;
+    }
+    if (next.size === 0) {
+      setError("Berkas poster kosong. Pilih poster JPG atau PNG yang dapat dibuka.");
+      return;
+    }
+    if (next.size > 5 * 1024 * 1024) {
+      setError("Ukuran poster melebihi 5 MB. Kecilkan atau kompres gambar, lalu pilih kembali.");
       return;
     }
     setFile(next);
@@ -69,11 +79,19 @@ export function SourceComposer({ onCreated }: { onCreated: (draft: Draft) => voi
     event.preventDefault();
     setError("");
     const input = mode === "text" ? text.trim() : file;
-    if (!input || (mode === "text" && length > 10_000)) {
+    if (!input) {
       setError(
         mode === "text"
-          ? "Masukkan teks lowongan hingga 10.000 karakter."
-          : "Pilih poster lowongan.",
+          ? "Teks lowongan masih kosong. Tempel teks lowongan hingga 10.000 karakter."
+          : "Poster belum dipilih. Pilih satu poster JPG atau PNG hingga 5 MB.",
+      );
+      return;
+    }
+    if (mode === "text" && length > 10_000) {
+      setError(
+        "Teks melebihi 10.000 karakter (" +
+          length.toLocaleString("id-ID") +
+          "). Potong teks atau hapus bagian yang tidak perlu.",
       );
       return;
     }
