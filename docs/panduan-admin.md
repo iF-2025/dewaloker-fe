@@ -51,7 +51,7 @@ Peringatan ini bersifat saran. Lowongan yang berbeda tidak ditolak, dan Andalah 
 
 ### 4a. Saran AI (opsional)
 
-Jika fitur diaktifkan, di bawah kolom muncul panel **Saran AI**. Pilih **Rapikan dengan AI** untuk meminta versi persyaratan dan cara melamar yang lebih rapi. AI hanya memakai teks sumber dan tidak menambah informasi baru.
+Jika fitur diaktifkan, di bawah kolom muncul panel **Saran AI**. Pilih **Rapikan dengan AI** untuk mengirim teks sumber dan isian persyaratan serta cara melamar ke Gemini. Bandingkan saran dengan sumber sebelum menerapkannya.
 
 - Saran **tidak mengubah isian** sebelum Anda memilih **Terapkan**. Pilih **Abaikan** untuk membuangnya.
 - Setelah diterapkan, simpan perubahan seperti biasa, lalu periksa kembali sebelum menyetujui.
